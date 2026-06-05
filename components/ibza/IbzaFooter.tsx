@@ -38,6 +38,14 @@ export default function IbzaFooter() {
               </div>
             </div>
 
+            <a
+              href="/UpdateCV.pdf"
+              download
+              className="ibza-mono mt-5 flex w-full items-center justify-center rounded-full border border-[var(--ibza-line-strong)] bg-[var(--ibza-amber)] px-6 py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-black transition hover:scale-105"
+            >
+              Download CV
+            </a>
+
             {/* gold accent ring */}
             <div className="pointer-events-none absolute -inset-3 -z-10 rounded-[2rem] opacity-40" style={{ background: 'radial-gradient(circle, var(--ibza-amber-soft), transparent 70%)' }} />
           </div>
