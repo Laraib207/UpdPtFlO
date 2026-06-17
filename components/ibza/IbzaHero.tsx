@@ -1,8 +1,8 @@
 'use client'
 
-import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { brand } from '../../data/ibza'
+import Ibza3DOrbit from './Ibza3DOrbit'
 
 export default function IbzaHero() {
   return (
@@ -11,8 +11,10 @@ export default function IbzaHero() {
       <div className="ibza-grid-bg absolute inset-0" />
       <div className="pointer-events-none absolute -left-32 top-10 h-[28rem] w-[28rem] rounded-full bg-[var(--ibza-amber)] opacity-[0.10] blur-[140px]" />
       <div className="pointer-events-none absolute -right-32 bottom-0 h-[30rem] w-[30rem] rounded-full bg-[var(--ibza-teal)] opacity-[0.08] blur-[150px]" />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--ibza-line)] opacity-30" />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[46rem] w-[46rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[var(--ibza-line-strong)] opacity-15" />
 
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-[1.25fr_0.75fr]">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-[1.12fr_0.88fr]">
         {/* LEFT — text */}
         <div>
           <motion.div
@@ -24,16 +26,16 @@ export default function IbzaHero() {
             <span className="ibza-chip inline-flex items-center gap-2">
               <span className="ibza-rec" /> REC · {brand.caseId}
             </span>
-            <span className="ibza-tag">TOP SECRET // OPERATOR DOSSIER</span>
+            <span className="ibza-tag">3D BRAND UNIVERSE // OPERATOR DOSSIER</span>
           </motion.div>
 
           <motion.h1
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.05 }}
-            className="ibza-display text-[15vw] leading-[0.85] sm:text-7xl lg:text-[7.5rem]"
+            className="premium-heading max-w-5xl text-[13vw] leading-[0.82] text-white sm:text-7xl lg:text-[7.7rem]"
           >
-            <span className="block text-white">{brand.operator}</span>
+            <span className="block">{brand.operator}</span>
             <span className="block ibza-glow-amber">/ @iBzA</span>
           </motion.h1>
 
@@ -41,9 +43,10 @@ export default function IbzaHero() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.15 }}
-            className="mt-7 max-w-xl text-base leading-8 text-[var(--ibza-text-dim)] sm:text-lg"
+            className="mt-7 max-w-2xl text-base leading-8 text-[var(--ibza-text-dim)] sm:text-lg"
           >
-            {brand.role}. {brand.tagline} Based in {brand.location}.
+            Building premium digital universes where brand, code, and creativity meet.
+            {brand.tagline} Based in {brand.location}.
           </motion.p>
 
           <motion.div
@@ -54,16 +57,22 @@ export default function IbzaHero() {
           >
             <a
               href="#contact"
-              className="group inline-flex items-center gap-2 rounded-full bg-[var(--ibza-amber)] px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.2em] text-black transition hover:scale-[1.03]"
+              className="premium-cta group inline-flex items-center gap-2 rounded-full bg-[var(--ibza-amber)] px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.2em] text-black transition hover:scale-[1.03]"
             >
               Initiate Contact
               <span className="transition-transform group-hover:translate-x-1">→</span>
             </a>
             <a
               href="#archive"
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--ibza-line-strong)] px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.2em] text-white transition hover:bg-white/5"
+              className="premium-cta inline-flex items-center gap-2 rounded-full border border-[var(--ibza-line-strong)] px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.2em] text-white transition hover:bg-white/5"
             >
               Open Mission Archive
+            </a>
+            <a
+              href="#premium-lab"
+              className="premium-cta inline-flex items-center gap-2 rounded-full border border-[var(--ibza-line)] px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.2em] text-[var(--ibza-text-dim)] transition hover:bg-white/5"
+            >
+              View Glass Lab
             </a>
           </motion.div>
 
@@ -78,48 +87,60 @@ export default function IbzaHero() {
               {brand.status}
             </span>
           </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.55 }}
+            className="mt-10 grid max-w-xl grid-cols-3 gap-3"
+          >
+            {[
+              ['FULL-STACK', 'Web + App Systems'],
+              ['BRAND', 'Identity + Strategy'],
+              ['GROWTH', 'SEO + Funnels'],
+            ].map(([label, value]) => (
+              <div
+                key={label}
+                className="ibza-panel-strong group relative overflow-hidden rounded-2xl p-4 transition hover:border-[var(--ibza-line-strong)]"
+              >
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[var(--ibza-amber)]/10 to-transparent opacity-0 transition group-hover:opacity-100" />
+                <p className="ibza-mono text-[9px] uppercase tracking-[0.22em] text-[var(--ibza-text-faint)]">{label}</p>
+                <p className="mt-2 text-sm font-semibold leading-5 text-white">{value}</p>
+              </div>
+            ))}
+          </motion.div>
         </div>
 
-        {/* RIGHT — ID card */}
+        {/* RIGHT — 3D premium card */}
         <motion.div
-          initial={{ opacity: 0, y: 28, rotate: -1 }}
-          animate={{ opacity: 1, y: 0, rotate: 0 }}
-          transition={{ duration: 0.9, delay: 0.2 }}
-          className="ibza-panel-strong ibza-frame relative mx-auto w-full max-w-sm rounded-3xl p-5"
+          initial={{ opacity: 0, y: 28, rotateY: -10 }}
+          animate={{ opacity: 1, y: 0, rotateY: 0 }}
+          transition={{ duration: 0.95, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          className="ibza-panel-strong ibza-frame relative mx-auto w-full max-w-xl rounded-[2rem] p-4"
         >
-          <div className="mb-4 flex items-center justify-between">
-            <span className="ibza-tag">ID_CARD :: ISO_FACE 99.9%</span>
+          <div className="mb-4 flex items-center justify-between px-1">
+            <span className="ibza-tag">3D_CORE :: IBZA_ORBIT</span>
             <span className="ibza-rec" />
           </div>
 
-          <div className="relative aspect-[4/5] overflow-hidden rounded-2xl border border-[var(--ibza-line)]">
-            <Image
-              src="/brand/ibza-icon.svg"
-              alt="@iBzA — TheLaraib official logo"
-              fill
-              className="object-contain p-8"
-              priority
-            />
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--ibza-void)] via-transparent to-transparent" />
-            <div className="absolute bottom-3 left-3 ibza-tag ibza-glow-amber">{brand.name} // VISUAL_ID</div>
-          </div>
+          <Ibza3DOrbit />
 
-          <div className="mt-5 grid grid-cols-2 gap-3 ibza-mono text-[11px]">
-            <div className="rounded-lg border border-[var(--ibza-line)] px-3 py-2">
+          <div className="mt-4 grid grid-cols-2 gap-3 ibza-mono text-[11px]">
+            <div className="rounded-xl border border-[var(--ibza-line)] px-3 py-3">
               <p className="text-[var(--ibza-text-faint)]">CLASS</p>
               <p className="mt-1 text-white">FULL-STACK</p>
             </div>
-            <div className="rounded-lg border border-[var(--ibza-line)] px-3 py-2">
+            <div className="rounded-xl border border-[var(--ibza-line)] px-3 py-3">
               <p className="text-[var(--ibza-text-faint)]">LEVEL</p>
               <p className="mt-1 text-white">FOUNDER</p>
             </div>
-            <div className="rounded-lg border border-[var(--ibza-line)] px-3 py-2">
-              <p className="text-[var(--ibza-text-faint)]">LANG_1</p>
-              <p className="mt-1 text-white">HI · NATIVE</p>
+            <div className="rounded-xl border border-[var(--ibza-line)] px-3 py-3">
+              <p className="text-[var(--ibza-text-faint)]">ORIGIN</p>
+              <p className="mt-1 text-white">AURANGABAD</p>
             </div>
-            <div className="rounded-lg border border-[var(--ibza-line)] px-3 py-2">
-              <p className="text-[var(--ibza-text-faint)]">LANG_2</p>
-              <p className="mt-1 text-white">EN · FLUENT</p>
+            <div className="rounded-xl border border-[var(--ibza-line)] px-3 py-3">
+              <p className="text-[var(--ibza-text-faint)]">BASE</p>
+              <p className="mt-1 text-white">NOIDA</p>
             </div>
           </div>
         </motion.div>

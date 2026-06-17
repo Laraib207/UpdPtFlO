@@ -13,22 +13,26 @@ import IbzaProfile from './IbzaProfile'
 import IbzaContact from './IbzaContact'
 import IbzaFooter from './IbzaFooter'
 import IbzaWhatsApp from './IbzaWhatsApp'
+import PremiumBackground from './PremiumBackground'
+import PremiumGlassLab from './PremiumGlassLab'
 
 export default function IbzaExperience() {
   const [booted, setBooted] = useState(false)
 
   return (
     <div id="top" className="ibza-scope relative min-h-screen overflow-x-hidden">
+      <PremiumBackground />
       <IbzaBoot onDone={() => setBooted(true)} />
       <IbzaCursor />
       <IbzaNav />
 
-      <main className={`transition-opacity duration-700 ${booted ? 'opacity-100' : 'opacity-0'}`}>
+      <main className={`relative z-10 transition-opacity duration-700 ${booted ? 'opacity-100' : 'opacity-0'}`}>
         <IbzaHero />
         <IbzaMarquee />
         <IbzaServices />
         <IbzaArchive />
         <IbzaProducts />
+        <PremiumGlassLab />
         <IbzaProfile />
         <IbzaContact />
         <IbzaFooter />

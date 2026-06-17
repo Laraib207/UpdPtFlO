@@ -634,7 +634,172 @@ html:not(.dark) .ibza-portal {
   .ibza-spin-slow,
   .ibza-flicker,
   .ibza-rec,
-  .ibza-ping span:first-child {
+  .ibza-ping span:first-child,
+  .ibza-premium-orbit,
+  .ibza-premium-orbit-delay {
     animation: none !important;
+  }
+}
+
+/* =========================================================
+   Premium 3D / Glass / Classical enhancements
+   ========================================================= */
+
+.premium-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  letter-spacing: -0.055em;
+}
+
+.premium-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.premium-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.28), transparent 55%);
+  transition: opacity 0.35s ease;
+}
+
+.premium-cta:hover::before {
+  opacity: 1;
+}
+
+.ibza-3d-orbit canvas {
+  display: block;
+}
+
+.ibza-3d-orbit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 45%, transparent 0 42%, rgba(0, 0, 0, 0.36) 100%);
+  mix-blend-mode: multiply;
+}
+
+html:not(.dark) .ibza-3d-orbit::after {
+  background: radial-gradient(circle at 50% 45%, transparent 0 42%, rgba(239, 233, 221, 0.18) 100%);
+  mix-blend-mode: normal;
+}
+
+.ibza-premium-bg {
+  z-index: 0;
+}
+
+.ibza-premium-orbit {
+  animation: ibza-premium-orbit 34s linear infinite;
+  transform-origin: center;
+}
+
+.ibza-premium-orbit-delay {
+  animation: ibza-premium-orbit-delay 48s linear infinite reverse;
+  transform-origin: center;
+}
+
+@keyframes ibza-premium-orbit {
+  0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+  50% { transform: translate(-50%, -50%) rotate(180deg) scale(1.02); }
+  100% { transform: translate(-50%, -50%) rotate(360deg) scale(1); }
+}
+
+@keyframes ibza-premium-orbit-delay {
+  0% { transform: translate(-50%, -50%) rotate(360deg) scale(1.04); }
+  100% { transform: translate(-50%, -50%) rotate(0deg) scale(1.04); }
+}
+
+.ibza-premium-noise {
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.4) 0 1px, transparent 1px),
+    radial-gradient(circle at 70% 80%, rgba(255,255,255,0.25) 0 1px, transparent 1px);
+  background-size: 90px 90px, 130px 130px;
+}
+
+.premium-product-orb {
+  position: relative;
+  display: grid;
+  min-height: 240px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--product-accent) 42%, transparent), transparent 42%),
+    linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.035));
+  border: 1px solid var(--ibza-line);
+}
+
+.premium-product-orb::before,
+.premium-product-orb::after {
+  content: '';
+  position: absolute;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--product-accent) 50%, rgba(255,255,255,0.18));
+}
+
+.premium-product-orb::before {
+  width: 168px;
+  height: 168px;
+  box-shadow:
+    inset 0 0 36px color-mix(in srgb, var(--product-accent) 24%, transparent),
+    0 0 42px color-mix(in srgb, var(--product-accent) 22%, transparent);
+  animation: ibza-premium-pulse 4s ease-in-out infinite;
+}
+
+.premium-product-orb::after {
+  width: 230px;
+  height: 230px;
+  transform: rotate(18deg) scaleX(0.62);
+  animation: ibza-premium-spin 18s linear infinite;
+}
+
+.premium-product-orb span {
+  position: relative;
+  z-index: 1;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+@keyframes ibza-premium-pulse {
+  0%, 100% { transform: scale(0.92); opacity: 0.75; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes ibza-premium-spin {
+  to { transform: rotate(378deg) scaleX(0.62); }
+}
+
+.premium-contact-orb {
+  position: relative;
+}
+
+.premium-contact-orb::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(246,181,60,0.34), transparent 34%, rgba(26,165,137,0.22) 68%, transparent);
+  opacity: 0.7;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  padding: 1px;
+}
+
+@media (max-width: 768px) {
+  .premium-heading {
+    letter-spacing: -0.04em;
+  }
+
+  .premium-product-orb {
+    min-height: 180px;
+  }
+
+  .premium-product-orb span {
+    writing-mode: horizontal-tb;
+    transform: none;
   }
 }
