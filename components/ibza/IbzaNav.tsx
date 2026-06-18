@@ -17,8 +17,8 @@ export default function IbzaNav() {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    window.addEventListener('scroll', onScroll)
+    const onScroll = () => setScrolled(window.scrollY > 18)
+    window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
@@ -26,60 +26,57 @@ export default function IbzaNav() {
     <div className="fixed left-0 top-0 z-50 w-full px-3 pt-3 sm:px-6 sm:pt-5">
       <div className="mx-auto max-w-7xl">
         <div
-          className={`flex items-center justify-between rounded-full px-5 py-2.5 transition-all duration-300 ${
-            scrolled ? 'ibza-panel-strong shadow-[0_10px_40px_rgba(0,0,0,0.5)]' : ''
+          className={`ibza-nav-shell flex items-center justify-between rounded-full px-3 py-2.5 sm:px-4 sm:py-3 ${
+            scrolled ? 'is-scrolled' : ''
           }`}
         >
-          <a
-            href="#top"
-            className="flex items-center gap-3"
-            aria-label="@iBzA — TheLaraib home"
-          >
-            <Image
-              src="/brand/ibza-icon.svg"
-              alt=""
-              width={44}
-              height={44}
-              priority
-              className="h-10 w-10 sm:h-12 sm:w-12"
-            />
-            <span className="flex flex-col leading-none">
-              <span className="ibza-mono text-xl font-extrabold tracking-tight sm:text-2xl">
-                <span className="ibza-glow-amber">@</span>
-                <span className="text-[var(--ibza-text)]">iBzA</span>
+          <a href="#top" className="flex min-w-0 items-center gap-3" aria-label="@iBzA — TheLaraib home">
+              <span className="ibza-nav-logo-shell relative grid h-12 w-12 shrink-0 place-items-center sm:h-14 sm:w-14">
+                <Image
+                  src="/brand/ibza-icon.svg"
+                  alt=""
+                  width={56}
+                  height={56}
+                  priority
+                  className="h-12 w-12 sm:h-14 sm:w-14"
+                />
               </span>
-              <span className="ibza-mono mt-1 text-[9px] font-bold uppercase tracking-[0.34em] text-[var(--ibza-teal)] sm:text-[10px]">
-                TheLaraib
+            <span className="flex min-w-0 flex-col leading-none">
+              <span className="ibza-mono text-xl font-black tracking-[-0.06em] text-[var(--ibza-text)] sm:text-2xl">
+                <span className="ibza-glow-amber">@</span>iBzA
+              </span>
+              <span className="ibza-mono mt-0.5 text-[9px] font-bold uppercase tracking-[0.28em] text-[var(--ibza-text-dim)] sm:text-[10px]">
+                TheLaraib Official
               </span>
             </span>
           </a>
 
-          <nav className="hidden items-center gap-7 md:flex">
+          <nav className="ibza-nav-links hidden items-center gap-1.5 md:flex">
             {LINKS.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                className="ibza-mono text-[11px] uppercase tracking-[0.2em] text-[var(--ibza-text-dim)] transition hover:text-[var(--ibza-text)]"
-              >
+              <a key={l.href} href={l.href} className="ibza-nav-link">
                 {l.label}
               </a>
             ))}
+          </nav>
+
+          <div className="hidden items-center gap-2 md:flex">
             <IbzaThemeToggle />
             <a
               href="#contact"
-              className="ibza-mono rounded-full bg-[var(--ibza-amber)] px-5 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-black transition hover:scale-105"
+              className="ibza-nav-cta inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[11px] font-black uppercase tracking-[0.18em]"
             >
-              Hire Me
+              Start Project
             </a>
-          </nav>
+          </div>
 
           <div className="flex items-center gap-2 md:hidden">
             <IbzaThemeToggle />
             <button
+              type="button"
               onClick={() => setOpen((o) => !o)}
               aria-label={open ? 'Close menu' : 'Open menu'}
               aria-expanded={open}
-              className="ibza-mono flex h-10 w-10 items-center justify-center rounded-full border border-[var(--ibza-line-strong)] text-[var(--ibza-text)]"
+              className="ibza-menu-button relative flex h-11 w-11 items-center justify-center"
             >
               <div className="relative h-5 w-5">
                 <span
@@ -103,13 +100,13 @@ export default function IbzaNav() {
         </div>
 
         {open && (
-          <div className="ibza-panel-strong mt-2 rounded-3xl p-3 md:hidden">
+          <div className="ibza-mobile-menu mt-2 rounded-3xl p-2 md:hidden">
             {LINKS.map((l) => (
               <a
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="ibza-mono block rounded-2xl px-4 py-3 text-[12px] uppercase tracking-[0.2em] text-[var(--ibza-text-dim)] transition hover:bg-[var(--ibza-hover)] hover:text-[var(--ibza-text)]"
+                className="ibza-nav-link ibza-mobile-link"
               >
                 {l.label}
               </a>
@@ -117,9 +114,9 @@ export default function IbzaNav() {
             <a
               href="#contact"
               onClick={() => setOpen(false)}
-              className="ibza-mono mt-1 block rounded-2xl bg-[var(--ibza-amber)] px-4 py-3 text-center text-[12px] font-bold uppercase tracking-[0.18em] text-black"
+              className="ibza-nav-cta mt-1 flex items-center justify-center px-5 py-3 text-[11px] font-black uppercase tracking-[0.18em]"
             >
-              Hire Me
+              Start Project
             </a>
           </div>
         )}

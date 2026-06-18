@@ -9,13 +9,17 @@ export default function IbzaThemeToggle() {
 
   useEffect(() => setMounted(true), [])
 
+  const isDark = mounted ? theme === 'dark' : true
+
   return (
     <button
+      type="button"
       onClick={toggleTheme}
-      aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-      className="ibza-mono flex h-9 w-9 items-center justify-center rounded-full border border-[var(--ibza-line-strong)] text-[13px] text-[var(--ibza-text)] transition hover:bg-[var(--ibza-hover)]"
+      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      className="ibza-theme-toggle"
     >
-      {mounted ? (theme === 'dark' ? '☀' : '☾') : '◐'}
+      <span aria-hidden="true">{isDark ? '☀' : '☾'}</span>
+      <span className="hidden sm:inline">{isDark ? 'Light' : 'Dark'}</span>
     </button>
   )
 }

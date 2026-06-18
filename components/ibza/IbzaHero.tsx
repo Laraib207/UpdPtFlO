@@ -109,6 +109,28 @@ export default function IbzaHero() {
               </div>
             ))}
           </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.65 }}
+            className="mt-5 grid max-w-3xl grid-cols-2 gap-3 sm:grid-cols-4"
+          >
+            {[
+              ['OFFICIAL', '@iBzA Universe'],
+              ['BASED', brand.location],
+              ['STATUS', 'Open to Work'],
+              ['TRUST', 'Client Ready'],
+            ].map(([label, value]) => (
+              <div
+                key={label}
+                className="ibza-panel-strong rounded-2xl border p-4"
+              >
+                <p className="ibza-mono text-[9px] uppercase tracking-[0.22em] text-[var(--ibza-text-faint)]">{label}</p>
+                <p className="mt-2 text-sm font-bold leading-5 text-white">{value}</p>
+              </div>
+            ))}
+          </motion.div>
         </div>
 
         {/* RIGHT — 3D premium card */}
