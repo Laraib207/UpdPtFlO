@@ -65,6 +65,9 @@ export const metadata = {
     follow: true,
     googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
   },
+  verification: {
+    google: '9kYS-oeaGcTlgCSF_f4zeecc2RpfbWbav5awcDmeGaw',
+  },
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
