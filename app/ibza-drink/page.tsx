@@ -20,7 +20,7 @@ export default function IbzaDrinkPage() {
       kicker="BEVERAGE / HYDRATION"
       title="@iBzA"
       highlight="Drink"
-      status="LIVE"
+      status="COMING SOON"
     >
       <p className="max-w-2xl text-base leading-8 text-[var(--ibza-text-dim)] sm:text-lg">
         @iBzA Drink is more than a bottle — it's a hydration brand. Premium build,
@@ -44,12 +44,22 @@ export default function IbzaDrinkPage() {
         <p className="mx-auto mt-3 max-w-md text-sm leading-7 text-[var(--ibza-text-dim)]">
           Launching soon. Want early access or a wholesale enquiry? Open a transmission.
         </p>
-        <a
-          href="/#contact"
-          className="mt-6 inline-flex items-center gap-2 rounded-full bg-[var(--ibza-amber)] px-7 py-3.5 text-[11px] font-bold uppercase tracking-[0.2em] text-black transition hover:scale-105"
-        >
-          Notify Me →
-        </a>
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
+          <a
+            href="https://aeroshift.netlify.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-[var(--ibza-amber)] px-7 py-3.5 text-[11px] font-bold uppercase tracking-[0.2em] text-black transition hover:scale-105"
+          >
+            View Product →
+          </a>
+          <a
+            href="/#contact"
+            className="inline-flex items-center gap-2 rounded-full border border-[var(--ibza-line-strong)] px-7 py-3.5 text-[11px] font-bold uppercase tracking-[0.2em] text-white transition hover:bg-white/5"
+          >
+            Notify Me →
+          </a>
+        </div>
       </div>
     </IbzaSubPage>
   )
