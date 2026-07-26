@@ -1,134 +1,119 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { AnimatePresence, motion } from 'framer-motion'
 import { brand } from '../../data/ibza'
 
+// OnePlus-style boot: 3 phases, total ≤ 2.8 s
+//  0 ms  → logo + name slides in from left
+//  600 ms → amber sweep crosses left→right over 700 ms
+//  1300 ms → full screen slides UP and content appears
 export default function IbzaBoot({ onDone }: { onDone: () => void }) {
-  const [done, setDone] = useState(false)
-  const [canEnter, setCanEnter] = useState(false)
-
-  function complete() {
-    if (done) return
-    setDone(true)
-    setTimeout(onDone, 650)
-  }
+  const [phase, setPhase] = useState<'in' | 'sweep' | 'out'>('in')
+  const [gone, setGone] = useState(false)
+  const called = useRef(false)
 
   useEffect(() => {
-    const enterTimer = setTimeout(() => setCanEnter(true), 1200)
-    const autoTimer = setTimeout(complete, 3600)
-
-    return () => {
-      clearTimeout(enterTimer)
-      clearTimeout(autoTimer)
-    }
-  }, [onDone, done])
+    const t1 = setTimeout(() => setPhase('sweep'), 600)
+    const t2 = setTimeout(() => setPhase('out'), 1300)
+    const t3 = setTimeout(() => {
+      if (called.current) return
+      called.current = true
+      setGone(true)
+      onDone()
+    }, 2600)
+    return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(t3) }
+  }, [onDone])
 
   return (
     <AnimatePresence>
-      {!done && (
+      {!gone && (
         <motion.div
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.7, ease: 'easeInOut' }}
-          className="ibza-boot-screen fixed inset-0 z-[100] flex items-center justify-center overflow-hidden px-6"
+          className="ibza-boot-screen ibza-scope fixed inset-0 z-[200] flex items-center justify-center overflow-hidden"
+          initial={{ y: 0 }}
+          exit={{ y: '-100%' }}
+          transition={{ duration: 0.65, ease: [0.77, 0, 0.18, 1] }}
         >
-          <div className="ibza-boot-grid absolute inset-0" />
+          {/* subtle grid */}
+          <div className="ibza-boot-grid pointer-events-none absolute inset-0" />
 
+          {/* ── Amber sweep bar ── */}
           <motion.div
-            className="ibza-boot-logo-wrap relative z-10"
-            initial={{ opacity: 0, scale: 0.86, y: 18 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.19, 1, 0.22, 1] }}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 z-30"
+            style={{ width: '140%', background: 'linear-gradient(90deg,transparent 0%,var(--ibza-amber) 18%,var(--ibza-amber) 38%,transparent 100%)', opacity: 0.92 }}
+            initial={{ x: '-120%' }}
+            animate={phase !== 'in' ? { x: '120%' } : { x: '-120%' }}
+            transition={{ duration: 0.62, ease: [0.77, 0, 0.18, 1] }}
+          />
+
+          {/* ── Logo + Name ── */}
+          <motion.div
+            className="relative z-20 flex items-center gap-6 sm:gap-8"
+            initial={{ x: -60, opacity: 0 }}
+            animate={
+              phase === 'in' || phase === 'sweep'
+                ? { x: 0, opacity: 1 }
+                : { x: 60, opacity: 0 }
+            }
+            transition={
+              phase === 'in'
+                ? { duration: 0.55, ease: [0.19, 1, 0.22, 1] }
+                : { duration: 0.42, ease: [0.77, 0, 0.18, 1] }
+            }
           >
-            <div className="ibza-boot-logo-shell">
+            {/* Icon */}
+            <div className="ibza-boot-logo-shell relative shrink-0 flex items-center justify-center"
+              style={{ width: 'clamp(80px,20vw,110px)', height: 'clamp(80px,20vw,110px)' }}>
               <div className="ibza-boot-logo-ring" />
-              <div className="relative z-10 h-24 w-24 sm:h-32 sm:w-32">
-                <Image
-                  src="/brand/ibza-icon.svg"
-                  alt="@iBzA logo"
-                  width={128}
-                  height={128}
-                  priority
-                  className="h-full w-full"
-                />
-              </div>
+              <Image
+                src="/brand/ibza-icon.svg"
+                alt="@iBzA"
+                width={88}
+                height={88}
+                priority
+                className="relative z-10"
+                style={{ width: 'clamp(52px,14vw,76px)', height: 'clamp(52px,14vw,76px)' }}
+              />
+            </div>
+
+            {/* Text block */}
+            <div className="flex flex-col leading-none">
+              {/* Brand name */}
+              <span className="ibza-mono font-black text-[var(--ibza-text)]"
+                style={{ fontSize: 'clamp(2.4rem,9vw,5rem)', letterSpacing: '-0.055em', lineHeight: 1 }}>
+                <span style={{ color: 'var(--ibza-amber)', textShadow: '0 0 32px rgba(246,181,60,0.5)' }}>@</span>iBzA
+              </span>
+
+              {/* Operator name */}
+              <span className="ibza-mono font-black uppercase tracking-[0.22em] text-[var(--ibza-text)]"
+                style={{ fontSize: 'clamp(0.9rem,2.8vw,1.5rem)', marginTop: '0.5rem' }}>
+                {brand.operator}
+              </span>
+
+              {/* Tagline */}
+              <span className="ibza-mono uppercase tracking-[0.18em] text-[var(--ibza-text-dim)]"
+                style={{ fontSize: 'clamp(0.6rem,1.4vw,0.78rem)', marginTop: '0.5rem', maxWidth: '38rem' }}>
+                {brand.acronym}
+              </span>
             </div>
           </motion.div>
 
-          <div className="relative z-10 mx-auto mt-10 w-full max-w-2xl text-center">
-            <motion.p
-              className="ibza-tag mx-auto inline-flex items-center gap-2 text-[10px] sm:text-xs"
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 0.82, y: 0 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
-            >
-              <span className="ibza-ping"><span /><span /></span>
-              OFFICIAL LAUNCH
-            </motion.p>
-
-            <motion.h1
-              className="ibza-boot-title"
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.55, duration: 0.8, ease: [0.19, 1, 0.22, 1] }}
-            >
-              <span>@</span>iBzA
-            </motion.h1>
-
-            <motion.p
-              className="ibza-boot-name"
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.72, duration: 0.7 }}
-            >
-              {brand.operator}
-            </motion.p>
-
-            <motion.p
-              className="ibza-boot-tagline"
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.9, duration: 0.7 }}
-            >
-              {brand.acronym}
-            </motion.p>
-
+          {/* ── Progress bar ── */}
+          <motion.div
+            className="pointer-events-none absolute bottom-10 left-1/2 z-20 h-[3px] w-48 -translate-x-1/2 overflow-hidden rounded-full bg-white/10"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: phase !== 'out' ? 1 : 0 }}
+            transition={{ duration: 0.3 }}
+          >
             <motion.div
-              className="ibza-boot-progress-shell mx-auto mt-8 h-1.5 w-full max-w-md overflow-hidden rounded-full"
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 1.05, duration: 0.6 }}
-            >
-              <motion.div
-                className="ibza-boot-progress h-full rounded-full"
-                initial={{ scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ delay: 0.45, duration: 2.35, ease: [0.19, 1, 0.22, 1] }}
-              />
-            </motion.div>
-
-            <motion.button
-              type="button"
-              disabled={!canEnter}
-              onClick={complete}
-              className="ibza-boot-enter"
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: canEnter ? 1 : 0.55, y: 0 }}
-              transition={{ delay: 1.35, duration: 0.5 }}
-            >
-              {canEnter ? 'Enter Universe' : 'Booting interface'}
-            </motion.button>
-
-            <motion.p
-              className="ibza-boot-footer"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 0.7 }}
-              transition={{ delay: 1.7, duration: 0.5 }}
-            >
-              {brand.caseId} // {brand.operator.toUpperCase()} OFFICIAL DIGITAL UNIVERSE
-            </motion.p>
-          </div>
+              className="h-full rounded-full ibza-boot-progress"
+              initial={{ scaleX: 0 }}
+              animate={{ scaleX: phase === 'in' ? 0.35 : phase === 'sweep' ? 0.85 : 1 }}
+              transition={{ duration: 0.55, ease: 'easeInOut' }}
+            />
+          </motion.div>
         </motion.div>
       )}
     </AnimatePresence>

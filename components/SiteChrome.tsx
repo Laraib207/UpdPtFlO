@@ -4,12 +4,17 @@ import { usePathname } from 'next/navigation'
 import Header from './Header'
 import CustomCursor from './CustomCursor'
 
-// The home page ("/") and all iBzA ecosystem pages render their own
-// immersive nav + cursor. Everywhere else we keep the standard site
-// chrome (global header + cursor).
+// Pages that render their own immersive nav — no global header needed.
+const IMMERSIVE_PREFIXES = ['/', '/ibza-', '/ibza-story', '/dossier']
+
 export default function SiteChrome() {
   const pathname = usePathname()
-  const isImmersive = pathname === '/' || pathname.startsWith('/ibza-')
+
+  const isImmersive =
+    pathname === '/' ||
+    pathname.startsWith('/ibza-') ||
+    pathname.startsWith('/dossier') ||
+    pathname.startsWith('/ibza-story')
 
   if (isImmersive) return null
 

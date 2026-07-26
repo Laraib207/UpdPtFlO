@@ -7,6 +7,7 @@ import IbzaThemeToggle from './IbzaThemeToggle'
 const LINKS = [
   { href: '#services', label: 'Skillset' },
   { href: '#archive', label: 'Archive' },
+  { href: '/dossier', label: 'Dossier', isPage: true },
   { href: '#ecosystem', label: 'Ecosystem' },
   { href: '#profile', label: 'Operator' },
   { href: '#contact', label: 'Contact' },

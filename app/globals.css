@@ -564,15 +564,15 @@ html:not(.dark) .ibza-scope .ibza-boot-grid {
 .ibza-boot-logo-shell {
   position: relative;
   display: grid;
-  width: clamp(132px, 36vw, 196px);
+  width: clamp(88px, 22vw, 120px);
   aspect-ratio: 1;
   place-items: center;
   overflow: hidden;
   border: 1px solid rgba(246, 181, 60, 0.32);
-  border-radius: 2.75rem;
+  border-radius: 1.75rem;
   background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
   box-shadow:
-    0 32px 90px rgba(0, 0, 0, 0.45),
+    0 18px 55px rgba(0, 0, 0, 0.45),
     inset 0 0 0 1px rgba(255, 255, 255, 0.06);
   backdrop-filter: blur(22px);
 }
@@ -611,13 +611,14 @@ html:not(.dark) .ibza-scope .ibza-boot-logo-shell {
   box-shadow: 0 0 34px rgba(26, 165, 137, 0.42);
 }
 .ibza-boot-title {
-  margin-top: 1.25rem;
+  margin-top: 0;
   font-family: var(--ibza-mono);
-  font-size: clamp(3.6rem, 13vw, 7.5rem);
+  font-size: clamp(2.8rem, 10vw, 5.5rem);
   font-weight: 900;
-  line-height: 0.86;
-  letter-spacing: -0.08em;
+  line-height: 0.88;
+  letter-spacing: -0.06em;
   text-transform: uppercase;
+  color: var(--ibza-text);
 }
 .ibza-boot-title span {
   color: var(--ibza-amber);
@@ -722,18 +723,24 @@ html:not(.dark) .ibza-scope .ibza-nav-logo-shell {
   justify-content: center;
   border-radius: 999px;
   padding: 0 0.9rem;
-  color: var(--ibza-text-dim);
+  color: rgba(255, 255, 255, 0.92);
   font-family: var(--ibza-mono);
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.18em;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   transition: color 0.25s ease, background 0.25s ease, transform 0.25s ease;
 }
 .ibza-nav-link:hover {
-  color: var(--ibza-text);
+  color: var(--ibza-amber);
   background: var(--ibza-hover);
   transform: translateY(-1px);
+}
+html:not(.dark) .ibza-scope .ibza-nav-link {
+  color: rgba(15, 12, 8, 0.88);
+}
+html:not(.dark) .ibza-scope .ibza-nav-link:hover {
+  color: var(--ibza-amber);
 }
 .ibza-nav-cta {
   background: linear-gradient(135deg, var(--ibza-amber), #ffcf6d);
@@ -1179,4 +1186,81 @@ html:not(.dark) .ibza-3d-orbit::after {
     writing-mode: horizontal-tb;
     transform: none;
   }
+}
+
+/* =========================================================
+   DOSSIER PAGE — improved text readability
+   Larger body text, cleaner tag sizing, better contrast
+   ========================================================= */
+
+/* Base body text inside dossier — override faint colors */
+.ibza-dossier p,
+.ibza-dossier span.text-content,
+.ibza-dossier li {
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--ibza-text);
+}
+
+/* Dossier ibza-tag — slightly bigger + brighter */
+.ibza-dossier .ibza-tag {
+  font-size: 11.5px;
+  letter-spacing: 0.26em;
+  color: var(--ibza-text-faint);
+}
+
+/* Dossier body paragraphs — readable size */
+.ibza-dossier .ibza-mono.text-sm,
+.ibza-dossier .text-sm {
+  font-size: 0.975rem;
+  line-height: 1.9;
+}
+
+.ibza-dossier .text-xs {
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+/* Section heading larger on dossier */
+.ibza-dossier .ibza-display.text-4xl { font-size: 2.75rem; }
+.ibza-dossier .ibza-display.text-5xl { font-size: 3.5rem; }
+.ibza-dossier .ibza-display.text-3xl { font-size: 2.25rem; }
+
+@media (min-width: 640px) {
+  .ibza-dossier .ibza-display.text-4xl { font-size: 3.5rem; }
+  .ibza-dossier .ibza-display.text-5xl { font-size: 4.5rem; }
+}
+
+/* Identity card headings */
+.ibza-dossier .ibza-display.text-4xl.sm\:text-5xl {
+  font-size: clamp(2.4rem, 7vw, 4rem);
+}
+
+/* Book card notes */
+.ibza-dossier .ibza-panel .text-xs {
+  font-size: 0.88rem;
+  color: var(--ibza-text);
+}
+
+/* Certification table text */
+.ibza-dossier .ibza-mono.text-sm {
+  font-size: 0.95rem;
+}
+
+/* Experience / education note text always readable */
+.ibza-dossier .leading-8 {
+  font-size: 0.975rem;
+  line-height: 1.9;
+}
+
+/* Placeholder / cert note text */
+.ibza-dossier .ibza-mono.text-\[11px\] {
+  font-size: 0.82rem;
+}
+
+/* Personal zones readable */
+.ibza-dossier .text-sm.leading-7 {
+  font-size: 0.975rem;
+  line-height: 1.85;
+  color: var(--ibza-text);
 }
