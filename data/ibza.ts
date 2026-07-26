@@ -257,7 +257,7 @@ export const products: IbzaProduct[] = [
     code: 'PRD-02',
     name: '@iBzA Drink',
     category: 'Beverage / Hydration',
-    status: 'COMING SOON',
+    status: 'LIVE',
     desc: 'A premium water bottle and hydration brand — clean design, bold identity, pure refreshment.',
     href: '/ibza-drink',
     cta: 'View Product',

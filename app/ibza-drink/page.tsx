@@ -20,12 +20,12 @@ export default function IbzaDrinkPage() {
       kicker="BEVERAGE / HYDRATION"
       title="@iBzA"
       highlight="Drink"
-      status="COMING SOON"
+      status="LIVE"
     >
       <p className="max-w-2xl text-base leading-8 text-[var(--ibza-text-dim)] sm:text-lg">
         @iBzA Drink is more than a bottle — it's a hydration brand. Premium build,
         clean lines, and a bold identity that turns a daily habit into a statement.
-        The first product in the @iBzA beverage line is in the works.
+        The product is now active in the @iBzA beverage line.
       </p>
 
       <div className="mt-12 grid gap-5 sm:grid-cols-2">
