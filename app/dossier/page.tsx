@@ -1,8 +1,11 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import Image from 'next/image'
+import Link from 'next/link'
 import IbzaSubPage from '../../components/ibza/IbzaSubPage'
+import { brand } from '../../data/ibza'
 
 // ─── DATA ────────────────────────────────────────────────────────────────────
 
@@ -34,6 +37,7 @@ const EXPERIENCE = [
     note: 'Deeply impactful experience. Learned real-world engineering discipline from senior Atul — whose mindset and approach to problem-solving changed how I think.',
     link: 'https://mas.to/@atulyaraajj',
     linkLabel: 'Inspired by: @atulyaraajj',
+    logo: '/images/codescreen.jpg',
   },
   {
     code: 'EXP-02',
@@ -43,6 +47,7 @@ const EXPERIENCE = [
     note: 'Took complete ownership of the full website — from architecture to deployment, without any external support.',
     link: 'https://www.veer-bharat.com',
     linkLabel: 'Live: www.veer-bharat.com',
+    logo: '/images/Veer Bharatlogo.png',
   },
 ]
 
@@ -140,16 +145,23 @@ const SOFT_SKILLS = [
   'Great Thinker', 'Quick Learner', 'Problem Solver', 'Full Ownership', 'Creative', 'Communication',
 ]
 
+// ALL 15 AUTHENTIC OPERATOR PHOTOS WITH CATEGORIES & DETAIL
 const GALLERY = [
-  { src: '/images/lb1.jpeg', caption: 'The Operator' },
-  { src: '/images/lb2.jpeg', caption: 'Field Missions' },
-  { src: '/images/lb3.jpeg', caption: 'The Journey' },
-  { src: '/images/lb4.jpeg', caption: 'Connections' },
-  { src: '/images/lb5.jpeg', caption: 'Deep Focus' },
-  { src: '/images/lb6.jpeg', caption: 'Building Mode' },
-  { src: '/images/lb7.jpeg', caption: 'Vision' },
-  { src: '/images/lb8.jpeg.jpeg', caption: 'Drive' },
-  { src: '/images/lb9.jpeg', caption: 'Origin' },
+  { id: 'LB-01', src: '/images/lb1.jpeg', caption: 'The Operator', category: 'PORTRAIT', date: '2026', note: 'Primary identity capture — Founder @iBzA' },
+  { id: 'LB-02', src: '/images/lb2.jpeg', caption: 'Field Missions', category: 'MISSIONS', date: '2025', note: 'Exploring urban architecture and location scouting' },
+  { id: 'LB-03', src: '/images/lb3.jpeg', caption: 'The Journey', category: 'ORIGIN', date: '2024', note: 'From small-town beginnings to high-scale execution' },
+  { id: 'LB-04', src: '/images/lb4.jpeg', caption: 'Brotherhood & Connections', category: 'MISSIONS', date: '2025', note: 'Curating a focused circle of high-conviction allies' },
+  { id: 'LB-05', src: '/images/lb5.jpeg', caption: 'Deep Focus Sprint', category: 'STUDIO', date: '2026', note: 'Long-running algorithmic systems engineering session' },
+  { id: 'LB-06', src: '/images/lb6.jpeg', caption: 'Building Mode', category: 'STUDIO', date: '2026', note: 'Shipping full-stack web applications and brand ecosystems' },
+  { id: 'LB-07', src: '/images/lb7.jpeg', caption: 'Vision & Strategy', category: 'PORTRAIT', date: '2025', note: 'Defining @iBzA: Ideas Beyond Zero Average' },
+  { id: 'LB-08', src: '/images/lb8.jpeg', caption: 'Drive & Discipline', category: 'MISSIONS', date: '2025', note: 'Relentless consistency across design, code, and execution' },
+  { id: 'LB-09', src: '/images/lb9.jpeg', caption: 'Aurangabad Roots', category: 'ORIGIN', date: '2023', note: 'Where the curiosity for digital architecture first took flight' },
+  { id: 'LB-10', src: '/images/lb10.jpeg', caption: 'Noida Cyber Lab', category: 'STUDIO', date: '2026', note: 'Operating from NCR technology corridor in Uttar Pradesh' },
+  { id: 'LB-11', src: '/images/lb11.jpeg', caption: 'Late Night Architecture', category: 'STUDIO', date: '2025', note: 'Pushing code to edge nodes during peak flow state' },
+  { id: 'LB-12', src: '/images/lb12.jpeg', caption: 'Systems Operator', category: 'PORTRAIT', date: '2026', note: 'Managing full-stack pipelines and multi-product releases' },
+  { id: 'LB-13', src: '/images/lb13.jpeg', caption: 'Creative Direction', category: 'MISSIONS', date: '2025', note: 'Bridging technical rigor with cinematic visual style' },
+  { id: 'LB-14', src: '/images/lb14.jpeg', caption: 'The Vanguard', category: 'ORIGIN', date: '2024', note: 'Pushing past comfort zones and learning non-stop' },
+  { id: 'LB-15', src: '/images/lb15.jpeg', caption: 'Mastermind Protocol', category: 'PORTRAIT', date: '2026', note: 'Architecting the future of independent technology ventures' },
 ]
 
 // ─── HELPER ──────────────────────────────────────────────────────────────────
@@ -179,13 +191,20 @@ const fadeUp = {
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.08, duration: 0.55 },
+    transition: { delay: i * 0.05, duration: 0.5 },
   }),
 }
 
 // ─── PAGE ────────────────────────────────────────────────────────────────────
 
 export default function DossierPage() {
+  const [galleryFilter, setGalleryFilter] = useState<'ALL' | 'PORTRAIT' | 'STUDIO' | 'MISSIONS' | 'ORIGIN'>('ALL')
+  const [activePhoto, setActivePhoto] = useState<(typeof GALLERY)[0] | null>(null)
+
+  const filteredGallery = galleryFilter === 'ALL'
+    ? GALLERY
+    : GALLERY.filter((g) => g.category === galleryFilter)
+
   return (
     <IbzaSubPage
       code="IBZA-2026"
@@ -203,46 +222,69 @@ export default function DossierPage() {
         transition={{ duration: 0.6 }}
         className="ibza-panel ibza-frame rounded-3xl p-6 sm:p-8"
       >
-        <div className="flex flex-col gap-8 sm:flex-row sm:items-start">
-          {/* Photo */}
-          <div className="relative shrink-0">
-            <div className="relative h-52 w-44 overflow-hidden rounded-2xl border border-[var(--ibza-line-strong)] sm:h-60 sm:w-48">
+        <div className="flex flex-col gap-8 lg:flex-row lg:items-center">
+          {/* Dual photo / hologram setup */}
+          <div className="flex shrink-0 flex-wrap items-center gap-4">
+            {/* Primary Portrait */}
+            <div className="relative h-56 w-44 overflow-hidden rounded-2xl border border-[var(--ibza-line-strong)] sm:h-64 sm:w-52">
               <Image
                 src="/images/lb1.jpeg"
                 alt="TheLaraib — Laraib Siddiqui"
                 fill
-                sizes="(max-width: 640px) 176px, 192px"
-                className="object-cover object-top grayscale transition-all duration-500 hover:grayscale-0"
+                sizes="(max-width: 640px) 176px, 208px"
+                className="object-cover object-top grayscale transition-all duration-500 hover:grayscale-0 hover:scale-105"
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+              <div className="ibza-rec absolute -right-2 -top-2 flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px]">
+                <span className="ibza-ping"><span /><span /></span>
+                LIVE
+              </div>
+              <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between">
+                <span className="ibza-mono text-[9px] uppercase tracking-wider text-[var(--ibza-amber)]">OP-LARAIB</span>
+                <span className="ibza-mono text-[9px] text-white/70">100% VERIFIED</span>
+              </div>
             </div>
-            {/* REC badge */}
-            <div className="ibza-rec absolute -right-2 -top-2 flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px]">
-              <span className="ibza-ping"><span /><span /></span>
-              LIVE
+
+            {/* Founder Hologram Card */}
+            <div className="relative hidden h-64 w-44 overflow-hidden rounded-2xl border border-[var(--ibza-line)] bg-white/[0.02] sm:block">
+              <Image
+                src="/images/LaRaiB.png"
+                alt="Laraib Siddiqui Cutout"
+                fill
+                sizes="176px"
+                className="object-contain p-2 grayscale transition-all duration-500 hover:grayscale-0 hover:scale-105"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+              <div className="absolute bottom-2 left-2 right-2 text-center">
+                <p className="ibza-mono text-[10px] uppercase tracking-widest text-[var(--ibza-teal)]">@iBzA MASTERMIND</p>
+              </div>
             </div>
           </div>
 
           {/* Info */}
           <div className="flex-1 space-y-4">
             <div>
-              <p className="ibza-tag">SUBJECT IDENTITY</p>
+              <div className="flex flex-wrap items-center gap-3">
+                <p className="ibza-tag">SUBJECT IDENTITY</p>
+                <span className="ibza-chip text-[10px]">AUTH_ID: LRB-207</span>
+                <span className="ibza-mono text-[10px] text-[var(--ibza-amber)]">ORIGIN: BIHAR // NOIDA</span>
+              </div>
               <h2 className="ibza-display mt-2 text-4xl text-[var(--ibza-text)] sm:text-5xl">
                 TheLaraib
               </h2>
-              <p className="ibza-mono mt-1 text-sm text-[var(--ibza-text-dim)]">Laraib Siddiqui</p>
+              <p className="ibza-mono mt-1 text-sm text-[var(--ibza-text-dim)]">Laraib Siddiqui — Innovator & Systems Architect</p>
             </div>
 
             <div className="flex flex-wrap gap-2">
-              {['Full-Stack Developer', 'Brand Strategist', 'Quick Learner'].map((r) => (
+              {['Full-Stack Developer', 'FinTech Engineer', 'Brand Strategist', 'Quick Learner', 'Systems Builder'].map((r) => (
                 <span key={r} className="ibza-chip text-[11px]">{r}</span>
               ))}
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-2 border-t border-[var(--ibza-line)] pt-4">
               <div className="flex items-center gap-2">
                 <span className="ibza-tag w-24 shrink-0">LOCATION</span>
-                <span className="ibza-mono text-sm text-[var(--ibza-text)]">Noida, India</span>
+                <span className="ibza-mono text-sm text-[var(--ibza-text)]">Noida, Uttar Pradesh, India</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="ibza-tag w-24 shrink-0">ORIGIN</span>
@@ -252,9 +294,23 @@ export default function DossierPage() {
                 <span className="ibza-tag w-24 shrink-0">STATUS</span>
                 <span className="ibza-mono inline-flex items-center gap-2 rounded-full border border-[var(--ibza-teal)] bg-[rgba(26,165,137,0.1)] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-[var(--ibza-teal)]">
                   <span className="ibza-ping"><span /><span /></span>
-                  OPEN TO WORK
+                  OPEN TO WORK // CONTRACT & FULL-TIME
                 </span>
               </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 border-t border-[var(--ibza-line)] pt-4 sm:grid-cols-4">
+              {[
+                { label: 'STATUS', value: 'ACTIVE // READY' },
+                { label: 'BASE', value: 'NOIDA, UP' },
+                { label: 'EXPERIENCE', value: '3+ YEARS' },
+                { label: 'SHIPPED', value: '15+ MISSIONS' },
+              ].map((m) => (
+                <div key={m.label} className="rounded-xl border border-[var(--ibza-line)] p-2.5 text-center">
+                  <p className="ibza-mono text-[9px] uppercase tracking-widest text-[var(--ibza-text-faint)]">{m.label}</p>
+                  <p className="ibza-mono mt-1 text-xs font-bold text-white">{m.value}</p>
+                </div>
+              ))}
             </div>
           </div>
         </div>
@@ -538,36 +594,121 @@ export default function DossierPage() {
         transition={{ duration: 0.6 }}
         className="mt-14"
       >
-        <SectionHeader tag="VISUAL LOG" title="Life Through" highlight="The Lens" />
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-          {GALLERY.map((img, i) => (
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <SectionHeader tag="VISUAL LOG · 15 CAPTURES" title="Life Through" highlight="The Lens" />
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            {(['ALL', 'PORTRAIT', 'STUDIO', 'MISSIONS', 'ORIGIN'] as const).map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setGalleryFilter(cat)}
+                className={`ibza-mono rounded-full px-3.5 py-1.5 text-[10px] font-bold uppercase tracking-wider transition ${
+                  galleryFilter === cat
+                    ? 'bg-[var(--ibza-amber)] text-black shadow-[0_0_16px_rgba(246,181,60,0.3)]'
+                    : 'border border-[var(--ibza-line)] bg-white/[0.02] text-[var(--ibza-text-dim)] hover:border-[var(--ibza-line-strong)] hover:text-white'
+                }`}
+              >
+                {cat} {cat === 'ALL' ? `(${GALLERY.length})` : `(${GALLERY.filter((g) => g.category === cat).length})`}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {filteredGallery.map((img, i) => (
             <motion.div
-              key={img.src}
+              key={img.id}
               custom={i}
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeUp}
-              className="group relative aspect-square overflow-hidden rounded-2xl border border-[var(--ibza-line)]"
+              onClick={() => setActivePhoto(img)}
+              className="group relative aspect-square cursor-pointer overflow-hidden rounded-2xl border border-[var(--ibza-line)] transition hover:border-[var(--ibza-amber)]"
             >
               <Image
                 src={img.src}
                 alt={img.caption}
                 fill
-                sizes="(max-width: 640px) 50vw, 33vw"
-                className="object-cover transition-all duration-500 grayscale group-hover:grayscale-0 group-hover:scale-105"
+                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
+                className="object-cover transition-all duration-500 grayscale group-hover:grayscale-0 group-hover:scale-110"
               />
+              {/* Badges */}
+              <div className="absolute left-2 top-2 z-10 flex items-center gap-1">
+                <span className="ibza-mono rounded bg-black/70 px-1.5 py-0.5 text-[8px] font-bold text-[var(--ibza-amber)] backdrop-blur-sm">
+                  {img.id}
+                </span>
+              </div>
+              <div className="absolute right-2 top-2 z-10">
+                <span className="ibza-mono rounded bg-black/70 px-1.5 py-0.5 text-[8px] text-[var(--ibza-teal)] backdrop-blur-sm">
+                  {img.category}
+                </span>
+              </div>
+
               {/* Overlay */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-              <div className="absolute bottom-0 left-0 right-0 translate-y-full p-3 transition-transform duration-300 group-hover:translate-y-0">
-                <p className="ibza-mono text-center text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--ibza-amber)]">
+              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+              <div className="absolute bottom-0 left-0 right-0 translate-y-full p-2.5 transition-transform duration-300 group-hover:translate-y-0 text-center">
+                <p className="ibza-mono text-[10px] font-bold uppercase tracking-[0.16em] text-[var(--ibza-amber)]">
                   {img.caption}
                 </p>
+                <p className="ibza-mono text-[8px] text-white/70 mt-0.5">[ Click to Zoom ]</p>
               </div>
             </motion.div>
           ))}
         </div>
       </motion.section>
+
+      {/* LIGHTBOX MODAL */}
+      <AnimatePresence>
+        {activePhoto && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setActivePhoto(null)}
+            className="ibza-scanlines fixed inset-0 z-[95] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md"
+          >
+            <motion.div
+              initial={{ scale: 0.92, opacity: 0, y: 20 }}
+              animate={{ scale: 1, opacity: 1, y: 0 }}
+              exit={{ scale: 0.92, opacity: 0, y: 20 }}
+              onClick={(e) => e.stopPropagation()}
+              className="ibza-panel-strong ibza-frame relative w-full max-w-2xl overflow-hidden rounded-3xl"
+            >
+              <div className="flex items-center justify-between border-b border-[var(--ibza-line)] px-6 py-4">
+                <div className="flex items-center gap-2">
+                  <span className="ibza-tag ibza-glow-amber">{activePhoto.id} · {activePhoto.category}</span>
+                  <span className="ibza-mono text-[10px] text-[var(--ibza-text-dim)]">LOGGED: {activePhoto.date}</span>
+                </div>
+                <button
+                  onClick={() => setActivePhoto(null)}
+                  className="ibza-mono text-xs uppercase tracking-widest text-[var(--ibza-text-dim)] hover:text-white"
+                >
+                  CLOSE [ESC] ✕
+                </button>
+              </div>
+
+              <div className="relative aspect-[4/3] w-full overflow-hidden bg-black sm:aspect-[16/10]">
+                <Image
+                  src={activePhoto.src}
+                  alt={activePhoto.caption}
+                  fill
+                  className="object-contain"
+                />
+              </div>
+
+              <div className="border-t border-[var(--ibza-line)] p-6">
+                <div className="flex items-center justify-between">
+                  <h3 className="ibza-mono text-xl font-bold text-white">{activePhoto.caption}</h3>
+                  <span className="ibza-mono text-xs text-[var(--ibza-amber)]">OPERATOR ARCHIVE</span>
+                </div>
+                <p className="mt-2 text-sm leading-6 text-[var(--ibza-text-dim)]">{activePhoto.note}</p>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* ── J. CTA ───────────────────────────────────────────────────────── */}
       <motion.section
@@ -585,12 +726,24 @@ export default function DossierPage() {
           <p className="ibza-mono mt-3 text-sm text-[var(--ibza-text-dim)]">
             The operator is available for new missions.
           </p>
-          <a
-            href="/#contact"
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-[var(--ibza-amber)] px-8 py-4 ibza-mono text-[11px] font-black uppercase tracking-[0.22em] text-black transition hover:scale-105 hover:shadow-[0_0_32px_rgba(246,181,60,0.4)]"
-          >
-            Let's build something together →
-          </a>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <a
+              href={`https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(
+                'Hi Laraib! I reviewed your Dossier on @iBzA and would like to connect.'
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-emerald-500 px-8 py-4 ibza-mono text-[11px] font-black uppercase tracking-[0.22em] text-black transition hover:scale-105"
+            >
+              ⚡ Chat on WhatsApp ({brand.phoneFormatted})
+            </a>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 rounded-full bg-[var(--ibza-amber)] px-8 py-4 ibza-mono text-[11px] font-black uppercase tracking-[0.22em] text-black transition hover:scale-105 hover:shadow-[0_0_32px_rgba(246,181,60,0.4)]"
+            >
+              Initiate Transmission →
+            </Link>
+          </div>
         </div>
       </motion.section>
 

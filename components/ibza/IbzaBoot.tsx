@@ -68,12 +68,12 @@ export default function IbzaBoot({ onDone }: { onDone: () => void }) {
               style={{ width: 'clamp(80px,20vw,110px)', height: 'clamp(80px,20vw,110px)' }}>
               <div className="ibza-boot-logo-ring" />
               <Image
-                src="/brand/ibza-icon.svg"
-                alt="@iBzA"
+                src="/images/iBzAthelaraib.png"
+                alt="Official @iBzA TheLaraib Logo"
                 width={88}
                 height={88}
                 priority
-                className="relative z-10"
+                className="relative z-10 object-contain"
                 style={{ width: 'clamp(52px,14vw,76px)', height: 'clamp(52px,14vw,76px)' }}
               />
             </div>

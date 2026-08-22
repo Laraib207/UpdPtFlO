@@ -54,6 +54,18 @@ export default function IbzaServices() {
             </motion.article>
           ))}
         </div>
+
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--ibza-line)] pt-6">
+          <p className="ibza-mono text-xs text-[var(--ibza-text-dim)]">
+            Explore complete 6-domain capability matrix with live benchmarks & tech stack:
+          </p>
+          <a
+            href="/services"
+            className="inline-flex items-center gap-2 rounded-full bg-[var(--ibza-amber)] px-6 py-2.5 ibza-mono text-xs font-black uppercase tracking-[0.18em] text-black transition hover:scale-105"
+          >
+            Open Dedicated Skillset Page →
+          </a>
+        </div>
       </div>
     </section>
   )

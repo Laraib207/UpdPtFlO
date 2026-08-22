@@ -16,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/work',
     '/contact',
     '/dossier',
+    '/feature-planet',
+    '/futureplanes',
   ]
   return routes.map((path) => ({
     url: `${base}${path}`,

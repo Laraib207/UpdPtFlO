@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Image from 'next/image'
 import { AnimatePresence, motion } from 'framer-motion'
 import { projects, type IbzaProject } from '../../data/ibza'
@@ -15,6 +15,22 @@ const statusColor: Record<IbzaProject['status'], string> = {
 export default function IbzaArchive() {
   const [active, setActive] = useState<IbzaProject | null>(null)
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActive(null)
+    }
+    if (active) {
+      document.body.style.overflow = 'hidden'
+      window.addEventListener('keydown', handleKeyDown)
+    } else {
+      document.body.style.overflow = ''
+    }
+    return () => {
+      document.body.style.overflow = ''
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [active])
+
   return (
     <section id="archive" className="relative px-5 py-24 sm:px-8">
       <div className="mx-auto max-w-7xl">
@@ -27,9 +43,17 @@ export default function IbzaArchive() {
               Mission <span className="ibza-glow-amber">Archive</span>
             </h2>
           </div>
-          <p className="ibza-mono text-[11px] text-[var(--ibza-text-faint)]">
-            {projects.length} FILES // CLICK TO DECRYPT
-          </p>
+          <div className="flex items-center gap-3">
+            <a
+              href="/archive"
+              className="rounded-full bg-[var(--ibza-amber)] px-5 py-2.5 ibza-mono text-xs font-black uppercase tracking-[0.18em] text-black transition hover:scale-105"
+            >
+              Open Complete Archive Vault →
+            </a>
+            <p className="ibza-mono text-[11px] text-[var(--ibza-text-faint)] hidden sm:block">
+              {projects.length} FILES // CLICK TO DECRYPT
+            </p>
+          </div>
         </div>
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

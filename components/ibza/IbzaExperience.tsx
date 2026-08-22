@@ -7,8 +7,11 @@ import IbzaNav from './IbzaNav'
 import IbzaHero from './IbzaHero'
 import IbzaMarquee from './IbzaMarquee'
 import IbzaServices from './IbzaServices'
+import IbzaTradingTech from './IbzaTradingTech'
 import IbzaArchive from './IbzaArchive'
 import IbzaProducts from './IbzaProducts'
+import IbzaUpcomingApp from './IbzaUpcomingApp'
+import IbzaPricing from './IbzaPricing'
 import IbzaProfile from './IbzaProfile'
 import IbzaContact from './IbzaContact'
 import IbzaFooter from './IbzaFooter'
@@ -30,8 +33,11 @@ export default function IbzaExperience() {
         <IbzaHero />
         <IbzaMarquee />
         <IbzaServices />
+        <IbzaTradingTech />
         <IbzaArchive />
         <IbzaProducts />
+        <IbzaUpcomingApp />
+        <IbzaPricing />
         <PremiumGlassLab />
         <IbzaProfile />
         <IbzaContact />

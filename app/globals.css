@@ -1264,3 +1264,14 @@ html:not(.dark) .ibza-3d-orbit::after {
   line-height: 1.85;
   color: var(--ibza-text);
 }
+
+/* Accessibility Focus States */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--ibza-amber, #f59e0b);
+  outline-offset: 3px;
+}
+

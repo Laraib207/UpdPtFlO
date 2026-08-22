@@ -11,11 +11,10 @@ type Asset = {
 }
 
 const ASSETS: Asset[] = [
-  { label: '@iBzA — Icon', file: '/brand/ibza-icon.svg', note: 'App icon / favicon / profile', bg: 'dark' },
-  { label: '@iBzA — Icon (on light)', file: '/brand/ibza-icon.svg', note: 'Works on light surfaces too', bg: 'light' },
+  { label: 'Official @iBzA TheLaraib Emblem', file: '/images/iBzAthelaraib.png', note: 'Primary official brandmark & identity', bg: 'dark', wide: true },
+  { label: '@iBzA — Icon', file: '/brand/ibza-icon.svg', note: 'App icon / vector mark / profile', bg: 'dark' },
   { label: '@iBzA — Wordmark', file: '/brand/ibza-wordmark.svg', note: 'Header / letterhead / docs', bg: 'dark', wide: true },
   { label: 'Flying Buds — Icon', file: '/brand/flybuds-icon.svg', note: 'Game icon / app store', bg: 'dark' },
-  { label: 'Flying Buds — Icon (on light)', file: '/brand/flybuds-icon.svg', note: 'Works on light surfaces too', bg: 'light' },
   { label: 'Flying Buds — Wordmark', file: '/brand/flybuds-wordmark.svg', note: 'Game header / banner', bg: 'dark', wide: true },
 ]
 

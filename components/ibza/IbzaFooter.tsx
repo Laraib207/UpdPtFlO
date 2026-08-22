@@ -66,10 +66,18 @@ export default function IbzaFooter() {
 
             <div className="mt-7 flex flex-wrap gap-3">
               <a
+                href={`https://wa.me/${brand.whatsapp}?text=${encodeURIComponent('Hi Laraib! I want to collaborate with you.')}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ibza-mono rounded-full bg-emerald-500 px-6 py-3 text-[11px] font-black uppercase tracking-[0.2em] text-black transition hover:scale-105"
+              >
+                ⚡ WhatsApp: {brand.phoneFormatted}
+              </a>
+              <a
                 href={`mailto:${brand.email}`}
                 className="ibza-mono rounded-full bg-[var(--ibza-amber)] px-6 py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-black transition hover:scale-105"
               >
-                Work With Me →
+                {brand.email}
               </a>
               <a
                 href={brand.github}
@@ -77,11 +85,146 @@ export default function IbzaFooter() {
                 rel="noopener noreferrer"
                 className="ibza-mono rounded-full border border-[var(--ibza-line-strong)] px-6 py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--ibza-text)] transition hover:bg-[var(--ibza-hover)]"
               >
-                [ GitHub ]
+                GitHub ↗
+              </a>
+              <a
+                href={brand.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="ibza-mono rounded-full border border-[var(--ibza-line-strong)] px-6 py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--ibza-text)] transition hover:bg-[var(--ibza-hover)]"
+              >
+                LinkedIn ↗
               </a>
             </div>
           </div>
         </motion.div>
+
+        {/* Multi-Page Navigation Grid */}
+        <div className="mt-16 border-t border-[var(--ibza-line)] pt-10">
+          <div className="grid gap-8 sm:grid-cols-2 md:grid-cols-4">
+            <div>
+              <p className="ibza-mono text-xs font-bold text-white uppercase tracking-wider mb-3">
+                // UNIVERSE SECTORS
+              </p>
+              <ul className="space-y-2 ibza-mono text-xs text-[var(--ibza-text-dim)]">
+                <li>
+                  <a href="/dossier" className="hover:text-[var(--ibza-amber)] transition">
+                    › Mastermind Dossier
+                  </a>
+                </li>
+                <li>
+                  <a href="/services" className="hover:text-[var(--ibza-amber)] transition">
+                    › Operational Skillset
+                  </a>
+                </li>
+                <li>
+                  <a href="/trading" className="hover:text-[var(--ibza-amber)] transition">
+                    › FinTech & Trading Hub
+                  </a>
+                </li>
+                <li>
+                  <a href="/archive" className="hover:text-[var(--ibza-amber)] transition">
+                    › Mission Archive Vault
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <p className="ibza-mono text-xs font-bold text-white uppercase tracking-wider mb-3">
+                // PLATFORMS & TIERS
+              </p>
+              <ul className="space-y-2 ibza-mono text-xs text-[var(--ibza-text-dim)]">
+                <li>
+                  <a href="/ecosystem" className="hover:text-[var(--ibza-amber)] transition">
+                    › 5 Product Verticals
+                  </a>
+                </li>
+                <li>
+                  <a href="/app-os" className="hover:text-[var(--ibza-amber)] transition">
+                    › Universe OS Flagship
+                  </a>
+                </li>
+                <li>
+                  <a href="/pricing" className="hover:text-[var(--ibza-amber)] transition">
+                    › Pricing & Architecture
+                  </a>
+                </li>
+                <li>
+                  <a href="/contact" className="hover:text-[var(--ibza-amber)] transition">
+                    › Direct Transmission Hub
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <p className="ibza-mono text-xs font-bold text-white uppercase tracking-wider mb-3">
+                // VENTURES & APPS
+              </p>
+              <ul className="space-y-2 ibza-mono text-xs text-[var(--ibza-text-dim)]">
+                <li>
+                  <a href="/ibza-studio" className="hover:text-[var(--ibza-amber)] transition">
+                    › @iBzA Studio
+                  </a>
+                </li>
+                <li>
+                  <a href="/ibza-story" className="hover:text-[var(--ibza-amber)] transition">
+                    › @iBzA Story Media
+                  </a>
+                </li>
+                <li>
+                  <a href="/ibza-flying-buds" className="hover:text-[var(--ibza-amber)] transition">
+                    › @iBzA Flying Buds (Game)
+                  </a>
+                </li>
+                <li>
+                  <a href="/ibza-cycle" className="hover:text-[var(--ibza-amber)] transition">
+                    › @iBzA Cycle Hardware
+                  </a>
+                </li>
+                <li>
+                  <a href="/ibza-drink" className="hover:text-[var(--ibza-amber)] transition">
+                    › @iBzA Drink Hydration
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <p className="ibza-mono text-xs font-bold text-white uppercase tracking-wider mb-3">
+                // CONNECT DIRECT
+              </p>
+              <ul className="space-y-2 ibza-mono text-xs text-[var(--ibza-text-dim)]">
+                <li>
+                  <a href={`https://wa.me/${brand.whatsapp}`} target="_blank" rel="noopener noreferrer" className="text-emerald-400 font-bold hover:underline">
+                    ⚡ WhatsApp ({brand.phoneFormatted})
+                  </a>
+                </li>
+                <li>
+                  <a href={`mailto:${brand.email}`} className="text-[var(--ibza-amber)] hover:underline">
+                    ✉️ {brand.email}
+                  </a>
+                </li>
+                <li>
+                  <a href={brand.github} target="_blank" rel="noopener noreferrer" className="hover:text-white transition">
+                    GitHub: Laraib207 ↗
+                  </a>
+                </li>
+                <li>
+                  <a href={brand.linkedin} target="_blank" rel="noopener noreferrer" className="hover:text-white transition">
+                    LinkedIn: Laraib Siddiqui ↗
+                  </a>
+                </li>
+                <li>
+                  <a href={brand.telegram} target="_blank" rel="noopener noreferrer" className="hover:text-white transition">
+                    Telegram: @thelaraib ↗
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
 
         {/* bottom bar */}
         <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-[var(--ibza-line)] pt-8 sm:flex-row">

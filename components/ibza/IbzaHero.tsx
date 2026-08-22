@@ -1,10 +1,22 @@
 'use client'
 
+import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { brand } from '../../data/ibza'
 import Ibza3DOrbit from './Ibza3DOrbit'
 
 export default function IbzaHero() {
+  const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, targetId: string) => {
+    e.preventDefault()
+    if (typeof window !== 'undefined') {
+      const el = document.getElementById(targetId)
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        window.history.pushState(null, '', `#${targetId}`)
+      }
+    }
+  }
+
   return (
     <section className="ibza-scanlines relative flex min-h-[100svh] items-center overflow-hidden px-5 pt-28 pb-16 sm:px-8">
       {/* backdrop layers */}
@@ -53,27 +65,29 @@ export default function IbzaHero() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.25 }}
-            className="mt-9 flex flex-wrap items-center gap-4"
+            className="mt-9 flex flex-wrap items-center gap-3.5"
           >
             <a
-              href="#contact"
-              className="premium-cta group inline-flex items-center gap-2 rounded-full bg-[var(--ibza-amber)] px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.2em] text-black transition hover:scale-[1.03]"
+              href={`https://wa.me/${brand.whatsapp}?text=${encodeURIComponent('Hi Laraib! I am on @iBzA and want to initiate a project discussion.')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="premium-cta group inline-flex items-center gap-2 rounded-full bg-emerald-500 px-7 py-3.5 text-[12px] font-black uppercase tracking-[0.2em] text-black transition hover:scale-[1.03]"
             >
-              Initiate Contact
+              <span>⚡ WhatsApp Chat</span>
               <span className="transition-transform group-hover:translate-x-1">→</span>
             </a>
-            <a
-              href="#archive"
+            <Link
+              href="/contact"
+              className="premium-cta group inline-flex items-center gap-2 rounded-full bg-[var(--ibza-amber)] px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.2em] text-black transition hover:scale-[1.03]"
+            >
+              Initiate Transmission
+            </Link>
+            <Link
+              href="/archive"
               className="premium-cta inline-flex items-center gap-2 rounded-full border border-[var(--ibza-line-strong)] px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.2em] text-white transition hover:bg-white/5"
             >
-              Open Mission Archive
-            </a>
-            <a
-              href="#premium-lab"
-              className="premium-cta inline-flex items-center gap-2 rounded-full border border-[var(--ibza-line)] px-7 py-3.5 text-[12px] font-bold uppercase tracking-[0.2em] text-[var(--ibza-text-dim)] transition hover:bg-white/5"
-            >
-              View Glass Lab
-            </a>
+              Open Archive
+            </Link>
           </motion.div>
 
           <motion.div

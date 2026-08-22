@@ -14,16 +14,22 @@ export default function VideoModal({ isOpen, onClose, videoSrc, title }: VideoMo
   const [isLoading, setIsLoading] = useState(true)
 
   useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+
     if (isOpen) {
       document.body.style.overflow = 'hidden'
+      window.addEventListener('keydown', handleKeyDown)
     } else {
       document.body.style.overflow = 'unset'
     }
 
     return () => {
       document.body.style.overflow = 'unset'
+      window.removeEventListener('keydown', handleKeyDown)
     }
-  }, [isOpen])
+  }, [isOpen, onClose])
 
   const handleVideoLoad = () => {
     setIsLoading(false)
