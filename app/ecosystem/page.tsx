@@ -220,7 +220,7 @@ export default function EcosystemPage() {
                     href={prod.href}
                     className="flex-1 rounded-xl bg-[var(--ibza-amber)] py-3 text-center ibza-mono text-xs font-black uppercase tracking-wider text-black transition hover:scale-105"
                   >
-                    Open Product Page →
+                    {prod.code === 'PRD-01' ? '👑 Enter Royal Studio →' : 'Open Product Page →'}
                   </Link>
 
                   {prod.externalUrl && (

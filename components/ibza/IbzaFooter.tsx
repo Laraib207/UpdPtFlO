@@ -19,12 +19,13 @@ export default function IbzaFooter() {
           {/* Portrait */}
           <div className="relative mx-auto w-full max-w-xs">
             <div className="ibza-frame relative overflow-hidden rounded-[1.75rem] border border-[var(--ibza-line-strong)]">
-              <div className="relative aspect-[3/4]">
+              <div className="relative aspect-[3/4] bg-black/40">
                 <Image
-                  src="/images/intro-side.jpg"
+                  src="/images/LaRaiBB.png"
                   alt={`${brand.fullName} — the mastermind behind iBzA`}
                   fill
-                  className="object-cover grayscale transition duration-700 hover:grayscale-0"
+                  sizes="(max-width: 768px) 100vw, 320px"
+                  className="object-cover object-top transition duration-700 hover:scale-105"
                 />
                 {/* cinematic gradient + tint */}
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--ibza-void)] via-transparent to-transparent" />

@@ -28,7 +28,7 @@ const GALLERY_ITEMS: GalleryItem[] = [
   { id: 'GAL-12', src: '/images/lb6.jpeg', title: 'Systems Building Session', category: 'LIFE & FIELD', tag: 'Engineering Focus' },
   { id: 'GAL-13', src: '/images/lb8.jpeg', title: 'Drive & Consistency', category: 'LIFE & FIELD', tag: 'Mindset & Vision' },
   { id: 'GAL-14', src: '/images/lb10.jpeg', title: 'Noida Cyber Corridor', category: 'LIFE & FIELD', tag: 'Field Missions' },
-  { id: 'GAL-15', src: '/images/lb15.jpeg', title: 'Mastermind Strategy', category: 'LIFE & FIELD', tag: 'Executive Flow' },
+  { id: 'GAL-15', src: '/images/LaRaiBB.png', title: 'Mastermind Strategy', category: 'LIFE & FIELD', tag: 'Executive Flow' },
 ]
 
 export default function GallerySection() {

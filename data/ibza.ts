@@ -113,7 +113,7 @@ export const projects: IbzaProject[] = [
     summary:
       'A fully launched, production platform built and shipped end-to-end — live on its own domain and serving real users.',
     stack: ['Next.js', 'React', 'Tailwind CSS'],
-    cover: '/images/Veer Bharatlogo.png',
+    cover: '/images/veer-bharat-logo.png',
     link: 'https://www.veer-bharat.com',
     fit: 'contain',
   },
@@ -280,9 +280,9 @@ export const products: IbzaProduct[] = [
   {
     code: 'PRD-03',
     name: '@iBzA Studio',
-    category: 'Digital / Services',
-    status: 'LAUNCHING SOON',
-    desc: 'The development & growth studio — websites, brands and marketing systems for clients.',
+    category: 'Cinematic / Creative Lab',
+    status: 'LIVE',
+    desc: 'The royal creative & production suite — 4K camera rig, analog lo-fi lounge, color grading LUT lab, and arcade flight gaming.',
     href: '/ibza-studio',
     cta: 'Enter Studio',
   },

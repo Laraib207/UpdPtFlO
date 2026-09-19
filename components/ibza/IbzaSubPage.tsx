@@ -54,22 +54,26 @@ export default function IbzaSubPage({ code, kicker, title, highlight, status, ch
             }`}
           >
             {/* Logo */}
-            <Link href="/" className="flex items-center gap-2.5 group" aria-label="Return to @iBzA Home">
-              <span className="ibza-nav-logo-shell relative grid h-10 w-10 shrink-0 place-items-center rounded-full bg-black/80 border border-[var(--ibza-amber)]/40 p-1 shadow-[0_0_15px_rgba(246,181,60,0.2)]">
+            <Link
+              href="/"
+              className="group flex shrink-0 items-center gap-2.5 whitespace-nowrap focus:outline-none"
+              aria-label="Return to @iBzA Home"
+            >
+              <span className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-black/90 border border-[var(--ibza-amber)]/40 p-1 shadow-[0_0_20px_rgba(246,181,60,0.25)] transition-all duration-300 group-hover:scale-105 group-hover:border-[var(--ibza-amber)]">
                 <Image
-                  src="/images/iBzAthelaraib.png"
-                  alt="Official @iBzA TheLaraib Logo"
+                  src="/apple-icon.png"
+                  alt="Official @iBzA Logo"
                   width={40}
                   height={40}
                   priority
-                  className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-110"
+                  className="h-full w-full object-contain"
                 />
               </span>
-              <div className="flex flex-col leading-none">
+              <div className="flex flex-col justify-center leading-none shrink-0 select-none">
                 <span className="ibza-mono text-lg font-black tracking-tight text-white flex items-center gap-0.5">
                   <span className="ibza-glow-amber">@</span>iBzA
                 </span>
-                <span className="ibza-mono text-[9px] uppercase tracking-[0.2em] text-[var(--ibza-text-dim)]">
+                <span className="ibza-mono mt-0.5 text-[9px] uppercase tracking-[0.2em] text-[var(--ibza-text-dim)] whitespace-nowrap">
                   TheLaraib Official
                 </span>
               </div>

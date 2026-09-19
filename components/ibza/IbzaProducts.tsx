@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { products, brand } from '../../data/ibza'
+import EnterStudioButton from './EnterStudioButton'
 
 const statusColor: Record<string, string> = {
   LIVE: 'var(--ibza-teal)',
@@ -79,6 +80,11 @@ export default function IbzaProducts() {
               </motion.div>
             )
           })}
+        </div>
+
+        {/* Spectacular Studio Entry Portal Banner */}
+        <div className="mt-12">
+          <EnterStudioButton />
         </div>
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--ibza-line)] pt-6">

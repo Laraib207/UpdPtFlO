@@ -23,6 +23,7 @@
 
 
 'use client'
+import Image from 'next/image'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 
@@ -40,10 +41,11 @@ export default function ProjectCard({ project }: any) {
       <Link href={`/work/${project.slug}`} className="block">
         {/* Project Image */}
         <div className="relative h-56 overflow-hidden bg-slate-800">
-          <img 
+          <Image 
             src={project.cover} 
             alt={project.title} 
-            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+            fill
+            className="object-cover group-hover:scale-110 transition-transform duration-700" 
           />
           {/* Gradient Overlay */}
           <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/50 to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-500" />

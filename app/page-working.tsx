@@ -1,6 +1,6 @@
 import HeaderWorking from '../components/HeaderWorking'
-import HeroBig from '../components/HeroBig'
-import SplitIntro from '../components/SplitIntro'
+// import HeroBig from '../components/HeroBig'
+// import SplitIntro from '../components/SplitIntro'
 import ServicesGrid from '../components/ServicesGrid'
 import ProjectsGallery from '../components/ProjectsGallery'
 import ClientsStrip from '../components/ClientsStrip'
@@ -14,8 +14,8 @@ export default function Home(){
     <>
       <HeaderWorking />
       <main>
-        <HeroBig />
-        <SplitIntro />
+        {/* <HeroBig /> */}
+        {/* <SplitIntro /> */}
         <ServicesGrid />
         <ProjectsGallery />
         <ClientsStrip />

@@ -67,23 +67,20 @@ export default function IbzaArchive() {
               transition={{ duration: 0.55, delay: i * 0.06 }}
               className="ibza-panel ibza-frame group relative overflow-hidden rounded-3xl p-3 text-left transition hover:border-[var(--ibza-line-strong)]"
             >
-              <div className={`relative aspect-[4/3] overflow-hidden rounded-2xl ${p.fit === 'contain' ? 'bg-white/[0.06]' : ''}`}>
+              <div className={`relative aspect-[4/3] overflow-hidden rounded-2xl ${p.fit === 'contain' ? 'bg-white/[0.06]' : 'bg-black/40'}`}>
                 <Image
                   src={p.cover}
                   alt={p.title}
                   fill
+                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                   className={`transition duration-700 group-hover:scale-105 ${
-                    p.fit === 'contain' ? 'object-contain p-6' : 'object-cover'
+                    p.fit === 'contain' ? 'object-contain p-4' : 'object-cover'
                   } ${
-                    p.classified
-                      ? 'blur-md brightness-50'
-                      : p.fit === 'contain'
-                      ? ''
-                      : 'grayscale group-hover:grayscale-0'
+                    p.classified ? 'blur-md brightness-50' : ''
                   }`}
                 />
                 {p.fit !== 'contain' && (
-                  <div className="absolute inset-0 bg-gradient-to-t from-[var(--ibza-void)] via-transparent to-transparent" />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[var(--ibza-void)]/60 to-transparent" />
                 )}
 
                 <span className="absolute left-3 top-3 ibza-tag ibza-glow-amber">{p.code}</span>
@@ -149,7 +146,7 @@ export default function IbzaArchive() {
                   className={`${active.fit === 'contain' ? 'object-contain p-8' : 'object-cover'} ${active.classified ? 'blur-md brightness-50' : ''}`}
                 />
                 {active.fit !== 'contain' && (
-                  <div className="absolute inset-0 bg-gradient-to-t from-[var(--ibza-panel)] to-transparent" />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[var(--ibza-panel)]/80 to-transparent" />
                 )}
               </div>
 

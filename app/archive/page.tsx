@@ -42,7 +42,7 @@ const PROJECTS: Project[] = [
     liveUrl: 'https://www.veer-bharat.com',
     githubUrl: 'https://github.com/Laraib207',
     status: 'LIVE',
-    image: '/images/Veer Bharatlogo.png',
+    image: '/images/veer-bharat-logo.png',
     gallery: ['/images/project-1.jpg', '/images/project-11.jpg'],
     fit: 'contain',
   },
@@ -293,11 +293,11 @@ export default function ArchivePage() {
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 className={`transition-all duration-500 group-hover:scale-105 ${
                   proj.fit === 'contain'
-                    ? 'object-contain p-6 grayscale group-hover:grayscale-0'
-                    : 'object-cover grayscale group-hover:grayscale-0'
+                    ? 'object-contain p-4'
+                    : 'object-cover'
                 }`}
               />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
               
               <div className="absolute left-3 top-3 flex items-center gap-1.5">
                 <span className="ibza-mono rounded bg-black/80 px-2 py-0.5 text-[9px] font-bold text-[var(--ibza-amber)] backdrop-blur-sm">

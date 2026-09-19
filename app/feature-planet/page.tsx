@@ -386,6 +386,73 @@ export default function FeaturePlanetPage() {
             </div>
           </div>
         </section>
+
+        {/* AI Universe -> Enter Royal Studio Portal Section */}
+        <section className="mx-auto mt-16 max-w-7xl overflow-hidden rounded-[2.5rem] border-2 border-amber-500/40 bg-gradient-to-br from-black via-slate-950 to-amber-950/30 p-8 sm:p-12 shadow-[0_0_80px_rgba(245,158,11,0.18)] backdrop-blur-2xl">
+          <div className="grid gap-8 lg:grid-cols-[1.2fr_0.8fr] items-center">
+            <div>
+              <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/40 bg-amber-500/10 px-4 py-1.5 text-xs font-mono font-bold text-amber-400">
+                <span className="h-2 w-2 rounded-full bg-amber-400 animate-ping" />
+                <span>AI UNIVERSE MASTER WORKSTATION</span>
+              </div>
+              <h2 className="mt-4 text-3xl font-black tracking-tight text-white sm:text-5xl lg:text-6xl">
+                Ready to Enter the <span className="text-amber-400">Royal Studio</span>?
+              </h2>
+              <p className="mt-4 max-w-2xl text-base sm:text-lg leading-relaxed text-slate-300">
+                Immerse yourself in @iBzA's official creative command deck. Experience 4K interactive camera shooting, dynamic color correction grading, calming analog lo-fi audio beats, and retro Flying Buds arcade gaming — engineered for all devices.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <Link
+                  href="/studio"
+                  className="group inline-flex items-center gap-3 rounded-full bg-gradient-to-r from-amber-400 via-amber-300 to-amber-500 px-8 py-4 text-sm font-black uppercase tracking-[0.18em] text-black transition-all duration-300 hover:scale-105 hover:shadow-[0_0_35px_rgba(245,158,11,0.6)]"
+                >
+                  <span className="text-lg">👑</span>
+                  <span>ENTER STUDIO NOW</span>
+                  <span className="rounded bg-black/20 px-2 py-0.5 text-[10px] font-mono font-bold">4K LIVE</span>
+                  <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
+                </Link>
+                <Link
+                  href="/game"
+                  className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-white/5 px-6 py-4 text-xs font-bold uppercase tracking-[0.18em] text-white transition hover:bg-white/10 hover:border-amber-400/50"
+                >
+                  <span>🕹️ Play Flying Buds</span>
+                </Link>
+              </div>
+            </div>
+
+            {/* AI Studio Visual Card */}
+            <div className="relative overflow-hidden rounded-3xl border border-amber-500/30 bg-black/60 p-6 shadow-2xl">
+              <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-amber-500/20 blur-3xl" />
+              <div className="relative z-10 space-y-4">
+                <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                  <span className="font-mono text-xs text-amber-400 font-bold">STUDIO CAPABILITIES</span>
+                  <span className="flex items-center gap-1.5 font-mono text-[10px] text-emerald-400">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    LIVE READY
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-2 text-xs font-mono">
+                  <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+                    <div className="text-amber-400 font-bold">📷 4K CAMERA</div>
+                    <div className="text-slate-400 text-[10px] mt-1">ISO, Aperture & Shutter</div>
+                  </div>
+                  <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+                    <div className="text-sky-400 font-bold">🎵 LO-FI LOUNGE</div>
+                    <div className="text-slate-400 text-[10px] mt-1">Analog Beat Synthesizer</div>
+                  </div>
+                  <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+                    <div className="text-emerald-400 font-bold">🎨 LUT GRADING</div>
+                    <div className="text-slate-400 text-[10px] mt-1">Live Color Correction</div>
+                  </div>
+                  <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
+                    <div className="text-purple-400 font-bold">🕹️ ARCADE BAY</div>
+                    <div className="text-slate-400 text-[10px] mt-1">Flying Buds Simulator</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
 
       <AnimatePresence>

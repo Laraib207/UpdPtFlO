@@ -26,7 +26,7 @@ export default function HeroBigEnhanced(){
         {/* Fallback image if video doesn't load */}
         {!isVideoLoaded && (
           <Image
-            src="/images/hero-bg.jpg"
+            src="/images/aifuture.jpg"
             alt="hero background"
             fill
             style={{ objectFit: 'cover' }}

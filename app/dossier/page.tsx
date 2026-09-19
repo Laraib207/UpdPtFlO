@@ -47,7 +47,7 @@ const EXPERIENCE = [
     note: 'Took complete ownership of the full website — from architecture to deployment, without any external support.',
     link: 'https://www.veer-bharat.com',
     linkLabel: 'Live: www.veer-bharat.com',
-    logo: '/images/Veer Bharatlogo.png',
+    logo: '/images/veer-bharat-logo.png',
   },
 ]
 
@@ -161,7 +161,7 @@ const GALLERY = [
   { id: 'LB-12', src: '/images/lb12.jpeg', caption: 'Systems Operator', category: 'PORTRAIT', date: '2026', note: 'Managing full-stack pipelines and multi-product releases' },
   { id: 'LB-13', src: '/images/lb13.jpeg', caption: 'Creative Direction', category: 'MISSIONS', date: '2025', note: 'Bridging technical rigor with cinematic visual style' },
   { id: 'LB-14', src: '/images/lb14.jpeg', caption: 'The Vanguard', category: 'ORIGIN', date: '2024', note: 'Pushing past comfort zones and learning non-stop' },
-  { id: 'LB-15', src: '/images/lb15.jpeg', caption: 'Mastermind Protocol', category: 'PORTRAIT', date: '2026', note: 'Architecting the future of independent technology ventures' },
+  { id: 'LB-15', src: '/images/LaRaiBB.png', caption: 'Mastermind Protocol', category: 'PORTRAIT', date: '2026', note: 'Architecting the future of independent technology ventures' },
 ]
 
 // ─── HELPER ──────────────────────────────────────────────────────────────────
@@ -226,13 +226,13 @@ export default function DossierPage() {
           {/* Dual photo / hologram setup */}
           <div className="flex shrink-0 flex-wrap items-center gap-4">
             {/* Primary Portrait */}
-            <div className="relative h-56 w-44 overflow-hidden rounded-2xl border border-[var(--ibza-line-strong)] sm:h-64 sm:w-52">
+            <div className="relative h-56 w-44 overflow-hidden rounded-2xl border border-[var(--ibza-line-strong)] sm:h-64 sm:w-52 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
               <Image
                 src="/images/lb1.jpeg"
                 alt="TheLaraib — Laraib Siddiqui"
                 fill
                 sizes="(max-width: 640px) 176px, 208px"
-                className="object-cover object-top grayscale transition-all duration-500 hover:grayscale-0 hover:scale-105"
+                className="object-cover object-top transition-all duration-500 hover:scale-105"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
               <div className="ibza-rec absolute -right-2 -top-2 flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px]">
@@ -248,11 +248,11 @@ export default function DossierPage() {
             {/* Founder Hologram Card */}
             <div className="relative hidden h-64 w-44 overflow-hidden rounded-2xl border border-[var(--ibza-line)] bg-white/[0.02] sm:block">
               <Image
-                src="/images/LaRaiB.png"
+                src="/images/LaRaiBB.png"
                 alt="Laraib Siddiqui Cutout"
                 fill
                 sizes="176px"
-                className="object-contain p-2 grayscale transition-all duration-500 hover:grayscale-0 hover:scale-105"
+                className="object-cover object-top p-1 transition-all duration-500 hover:scale-105"
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
               <div className="absolute bottom-2 left-2 right-2 text-center">
@@ -632,7 +632,7 @@ export default function DossierPage() {
                 alt={img.caption}
                 fill
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 20vw"
-                className="object-cover transition-all duration-500 grayscale group-hover:grayscale-0 group-hover:scale-110"
+                className="object-cover transition-all duration-500 group-hover:scale-110"
               />
               {/* Badges */}
               <div className="absolute left-2 top-2 z-10 flex items-center gap-1">

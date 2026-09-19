@@ -1,4 +1,5 @@
 'use client'
+import Image from 'next/image'
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { XMarkIcon, PlayIcon } from '@heroicons/react/24/outline'
@@ -107,10 +108,11 @@ export function VideoThumbnail({ onClick, title, thumbnail }: {
       onClick={onClick}
     >
       <div className="relative aspect-video rounded-lg overflow-hidden glass">
-        <img
+        <Image
           src={thumbnail}
           alt={title}
-          className="w-full h-full object-cover transition-transform group-hover:scale-110"
+          fill
+          className="object-cover transition-transform group-hover:scale-110"
         />
         <div className="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors" />
         <div className="absolute inset-0 flex items-center justify-center">

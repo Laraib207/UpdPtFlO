@@ -17,15 +17,16 @@ import IbzaContact from './IbzaContact'
 import IbzaFooter from './IbzaFooter'
 import IbzaWhatsApp from './IbzaWhatsApp'
 import PremiumBackground from './PremiumBackground'
-import PremiumGlassLab from './PremiumGlassLab'
 
 export default function IbzaExperience() {
-  const [booted, setBooted] = useState(false)
+  // Boot splash & logo slideshow hidden temporarily as requested
+  const [booted, setBooted] = useState(true)
 
   return (
     <div id="top" className="ibza-scope relative min-h-screen overflow-x-hidden">
       <PremiumBackground />
-      <IbzaBoot onDone={() => setBooted(true)} />
+      {/* Entrance boot logo & slideshow temporarily hidden as requested */}
+      {/* <IbzaBoot onDone={() => setBooted(true)} /> */}
       <IbzaCursor />
       <IbzaNav />
 
@@ -38,7 +39,6 @@ export default function IbzaExperience() {
         <IbzaProducts />
         <IbzaUpcomingApp />
         <IbzaPricing />
-        <PremiumGlassLab />
         <IbzaProfile />
         <IbzaContact />
         <IbzaFooter />

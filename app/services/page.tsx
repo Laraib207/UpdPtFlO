@@ -271,7 +271,7 @@ export default function ServicesPage() {
                   src={item.src}
                   alt={item.title}
                   fill
-                  className="object-cover grayscale transition-all duration-500 group-hover:scale-105 group-hover:grayscale-0"
+                  className="object-cover transition-all duration-500 group-hover:scale-105"
                 />
                 <div className="absolute left-2.5 top-2.5 z-10">
                   <span className="ibza-mono rounded bg-black/80 px-2 py-0.5 text-[8px] font-bold text-[var(--ibza-amber)] backdrop-blur-sm">
@@ -318,7 +318,7 @@ export default function ServicesPage() {
                   src={client.src}
                   alt={client.name}
                   fill
-                  className="object-contain grayscale hover:grayscale-0 transition duration-300"
+                  className="object-contain transition duration-300 hover:scale-105"
                 />
               </div>
               <span className="ibza-mono text-[11px] font-bold text-white mt-2 block">{client.name}</span>

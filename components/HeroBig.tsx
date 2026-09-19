@@ -199,6 +199,7 @@
 
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 
@@ -227,12 +228,12 @@ export default function HeroBig() {
 
       <div className="hero-photo-shell">
         <div className="hero-glow" />
-        <img
+        <Image
           src="/images/LaRaiBB.png"
           alt="Laraib Siddiqui portrait"
-          className="hero-photo"
-          loading="eager"
-          decoding="async"
+          fill
+          priority
+          className="hero-photo object-cover"
         />
         <div className="hero-photo-overlay" />
       </div>
