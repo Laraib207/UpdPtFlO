@@ -1,11 +1,17 @@
-<div align="center">
+# Next.js Portfolio (UI-only)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+This is a minimal Next.js (App Router) + Tailwind CSS portfolio scaffold focused on UI/UX — no backend.
 
-  <h1>Built with AI Studio</h2>
+How to run:
+1. Extract the folder
+2. Run `npm install`
+3. Run `npm run dev`
+4. Open http://localhost:3000
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+You can edit content in:
+- `data/projects.ts`
+- components in `components/`
+- pages in `app/`
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+Enjoy — you can customize colors in `tailwind.config.js`.
+# UpdPtFlO

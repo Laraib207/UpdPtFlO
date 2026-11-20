@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 80" width="300" height="80">
+  <defs>
+    <linearGradient id="wm-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#fbbf24" />
+    </linearGradient>
+  </defs>
+  <rect width="300" height="80" rx="12" fill="#0f1117"/>
+  <text x="30" y="52" font-family="monospace, sans-serif" font-size="36" font-weight="bold" fill="url(#wm-grad)" letter-spacing="2">@iBzA</text>
+  <text x="175" y="52" font-family="sans-serif" font-size="18" fill="#94a3b8">UNIVERSE</text>
+</svg>

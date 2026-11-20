@@ -1,0 +1,17 @@
+.gcloudignore
+.git
+.gitignore
+node_modules
+.next
+.vscode
+dist
+.env
+.env.local
+*.tsbuildinfo
+scripts/
+COMPREHENSIVE-PLAN.md
+HYDRATION-FIX-PLAN.md
+TODO-FIXPLAN.md
+TODO-PROGRESS.md
+TODO-updated.md
+TODO.md

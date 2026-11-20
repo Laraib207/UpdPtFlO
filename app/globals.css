@@ -1,0 +1,1277 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;600;700;800&family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@400;500;700;800&display=swap');
+
+/* @tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0a0a0a;
+  --surface: rgba(255, 255, 255, 0.03);
+  --surface-2: rgba(255, 255, 255, 0.05);
+  --border: rgba(255, 255, 255, 0.1);
+  --text: rgba(255, 255, 255, 0.96);
+  --muted: rgba(255, 255, 255, 0.62);
+  --soft: rgba(255, 255, 255, 0.4);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top left, rgba(255,255,255,0.06), transparent 28%),
+    radial-gradient(circle at 80% 20%, rgba(255,255,255,0.04), transparent 22%),
+    linear-gradient(180deg, #050505 0%, #0a0a0a 45%, #080808 100%);
+  color: var(--text);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  letter-spacing: -0.03em;
+}
+
+h4,
+h5,
+h6,
+p,
+a,
+span,
+li,
+button,
+input,
+textarea {
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(255, 255, 255, 0.16);
+  color: white;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+}
+
+button,
+a,
+input,
+textarea {
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.25);
+  outline-offset: 4px;
+}
+
+.section-label {
+  font-size: 11px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.editorial-copy {
+  color: var(--muted);
+  line-height: 1.9;
+}
+
+.noise-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 3px 3px, 3px 3px;
+  mix-blend-mode: soft-light;
+}
+
+.thin-border {
+  border: 1px solid var(--border);
+}
+
+.surface {
+  background: var(--surface);
+}
+
+.surface-strong {
+  background: var(--surface-2);
+}
+
+.hero-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  letter-spacing: -0.055em;
+  line-height: 0.88;
+}
+
+@media (max-width: 768px) {
+  .hero-title {
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+  }
+}
+@media (min-width: 768px) {
+  body {
+    cursor: none;
+  }
+
+  a,
+  button {
+    cursor: none;
+  }
+}
+*/
+
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f4f0e8;
+  --bg-soft: #ebe5db;
+  --panel: rgba(255, 255, 255, 0.72);
+  --panel-strong: rgba(255, 255, 255, 0.82);
+  --text-primary: #111111;
+  --text-secondary: rgba(17, 17, 17, 0.82);
+  --text-muted: rgba(17, 17, 17, 0.58);
+  --border-soft: rgba(17, 17, 17, 0.12);
+  --header-bg: rgba(244, 240, 232, 0.68);
+  --header-bg-strong: rgba(244, 240, 232, 0.88);
+  --header-border: rgba(17, 17, 17, 0.08);
+  --header-border-strong: rgba(17, 17, 17, 0.14);
+  --button-muted-bg: rgba(17, 17, 17, 0.05);
+  --button-muted-hover: rgba(17, 17, 17, 0.08);
+  --spotlight-a: rgba(17, 17, 17, 0.06);
+  --spotlight-b: rgba(17, 17, 17, 0);
+}
+
+html.dark {
+  --bg: #0a0a0a;
+  --bg-soft: #101010;
+  --panel: rgba(255, 255, 255, 0.03);
+  --panel-strong: rgba(255, 255, 255, 0.05);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.82);
+  --text-muted: rgba(255, 255, 255, 0.58);
+  --border-soft: rgba(255, 255, 255, 0.1);
+  --header-bg: rgba(10, 10, 10, 0.56);
+  --header-bg-strong: rgba(18, 18, 18, 0.86);
+  --header-border: rgba(255, 255, 255, 0.08);
+  --header-border-strong: rgba(255, 255, 255, 0.14);
+  --button-muted-bg: rgba(255, 255, 255, 0.05);
+  --button-muted-hover: rgba(255, 255, 255, 0.1);
+  --spotlight-a: rgba(255, 255, 255, 0.08);
+  --spotlight-b: rgba(255, 255, 255, 0);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body.theme-body {
+  background: var(--bg);
+  color: var(--text-primary);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.hero-title {
+  letter-spacing: -0.05em;
+}
+
+.theme-section {
+  border-top: 1px solid var(--border-soft);
+}
+
+.theme-card {
+  background: var(--panel);
+  border: 1px solid var(--border-soft);
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.35s ease;
+}
+
+.theme-card-strong {
+  background: var(--panel-strong);
+  border: 1px solid var(--border-soft);
+}
+
+.theme-text-primary {
+  color: var(--text-primary);
+}
+
+.theme-text-secondary {
+  color: var(--text-secondary);
+}
+
+.theme-text-muted {
+  color: var(--text-muted);
+}
+
+.theme-button {
+  border: 1px solid var(--border-soft);
+  color: var(--text-primary);
+  background: transparent;
+  transition: all 0.3s ease;
+}
+
+.theme-button:hover {
+  transform: translateY(-2px);
+  background: var(--button-muted-bg);
+}
+
+@media (min-width: 768px) {
+  body {
+    cursor: none;
+  }
+
+  a,
+  button {
+    cursor: none;
+  }
+}
+:root {
+  --hero-overlay: linear-gradient(
+    90deg,
+    rgba(244, 240, 232, 0.94) 0%,
+    rgba(244, 240, 232, 0.82) 38%,
+    rgba(244, 240, 232, 0.48) 62%,
+    rgba(244, 240, 232, 0.16) 100%
+  );
+  --hero-image-opacity: 0.9;
+  --hero-image-grayscale: 0.08;
+  --hero-image-scale: 1;
+}
+
+html.dark {
+  --hero-overlay: linear-gradient(
+    90deg,
+    rgba(10, 10, 10, 0.96) 0%,
+    rgba(10, 10, 10, 0.88) 36%,
+    rgba(10, 10, 10, 0.58) 62%,
+    rgba(10, 10, 10, 0.2) 100%
+  );
+  --hero-image-opacity: 0.52;
+  --hero-image-grayscale: 0.15;
+  --hero-image-scale: 1.02;
+}
+
+.hero-photo-shell {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-photo {
+  position: absolute;
+  right: -2%;
+  bottom: 0;
+  height: 92%;
+  width: auto;
+  max-width: 54%;
+  object-fit: contain;
+  object-position: bottom center;
+  opacity: var(--hero-image-opacity);
+  filter: grayscale(var(--hero-image-grayscale)) contrast(1.02);
+  transform: scale(var(--hero-image-scale));
+  transition: all 0.35s ease;
+}
+
+.hero-photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--hero-overlay);
+}
+
+.hero-glow {
+  position: absolute;
+  right: 12%;
+  top: 16%;
+  width: 28rem;
+  height: 28rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, var(--spotlight-a), transparent 70%);
+  filter: blur(30px);
+  opacity: 0.9;
+}
+
+@media (max-width: 1024px) {
+  .hero-photo {
+    max-width: 62%;
+    right: -10%;
+    height: 86%;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-photo {
+    right: 50%;
+    transform: translateX(50%) scale(1.02);
+    max-width: 100%;
+    width: 100%;
+    height: 78%;
+    object-fit: cover;
+    object-position: center top;
+    opacity: 0.22;
+  }
+
+  .hero-photo-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(10, 10, 10, 0.1) 0%,
+      rgba(10, 10, 10, 0.42) 30%,
+      rgba(10, 10, 10, 0.82) 68%,
+      rgba(10, 10, 10, 0.98) 100%
+    );
+  }
+
+  html:not(.dark) .hero-photo-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(244, 240, 232, 0.08) 0%,
+      rgba(244, 240, 232, 0.32) 28%,
+      rgba(244, 240, 232, 0.82) 66%,
+      rgba(244, 240, 232, 0.98) 100%
+    );
+  }
+
+  .hero-glow {
+    right: 50%;
+    transform: translateX(50%);
+    top: 12%;
+    width: 18rem;
+    height: 18rem;
+  }
+}
+
+/* =========================================================
+   iBzA — TECH-NOIR / MISSION CONTROL SYSTEM
+   Brand: iBzA (ecosystem) · Operator: TheLaraib
+   Theme tokens used by the immersive landing experience.
+   100% original styling (inspired feel, not copied).
+   ========================================================= */
+
+:root {
+  /* iBzA core palette — DARK (default) */
+  --ibza-void: #050608;
+  --ibza-panel: #0b0e13;
+  --ibza-panel-2: #11151c;
+  --ibza-line: rgba(255, 255, 255, 0.08);
+  --ibza-line-strong: rgba(255, 255, 255, 0.16);
+  --ibza-amber: #f6b53c;
+  --ibza-amber-soft: rgba(246, 181, 60, 0.14);
+  --ibza-red: #ff4d4d;
+  --ibza-teal: #1aa589;
+  --ibza-text: rgba(255, 255, 255, 0.94);
+  --ibza-text-dim: rgba(255, 255, 255, 0.62);
+  --ibza-text-faint: rgba(255, 255, 255, 0.4);
+  --ibza-mono: 'JetBrains Mono', 'Space Mono', ui-monospace, monospace;
+
+  /* surfaces */
+  --ibza-panel-grad: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+  --ibza-panel-grad-strong: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025));
+  --ibza-grid-line: rgba(255, 255, 255, 0.05);
+  --ibza-scan-line: rgba(255, 255, 255, 0.03);
+  --ibza-input-bg: rgba(0, 0, 0, 0.3);
+  --ibza-hover: rgba(255, 255, 255, 0.06);
+}
+
+/* LIGHT MODE overrides (applied when html is not .dark) */
+html:not(.dark) .ibza-scope,
+html:not(.dark) .ibza-portal {
+  --ibza-void: #efe9dd;
+  --ibza-panel: #fbf8f1;
+  --ibza-panel-2: #ffffff;
+  --ibza-line: rgba(17, 17, 17, 0.14);
+  --ibza-line-strong: rgba(17, 17, 17, 0.24);
+  --ibza-amber: #b9791a;
+  --ibza-amber-soft: rgba(185, 121, 26, 0.14);
+  --ibza-red: #d83b3b;
+  --ibza-teal: #0e8f74;
+  --ibza-text: #15110a;
+  --ibza-text-dim: rgba(21, 17, 10, 0.72);
+  --ibza-text-faint: rgba(21, 17, 10, 0.48);
+
+  --ibza-panel-grad: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.6));
+  --ibza-panel-grad-strong: linear-gradient(180deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.78));
+  --ibza-grid-line: rgba(17, 17, 17, 0.07);
+  --ibza-scan-line: rgba(17, 17, 17, 0.035);
+  --ibza-input-bg: rgba(17, 17, 17, 0.04);
+  --ibza-hover: rgba(17, 17, 17, 0.05);
+}
+
+.ibza-scope {
+  background: var(--ibza-void);
+  color: var(--ibza-text);
+  font-family: 'Inter', system-ui, sans-serif;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.ibza-mono {
+  font-family: var(--ibza-mono);
+}
+
+/* HUD label — small uppercase technical tags */
+.ibza-tag {
+  font-family: var(--ibza-mono);
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ibza-text-faint);
+}
+
+/* glowing amber chip */
+.ibza-chip {
+  font-family: var(--ibza-mono);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ibza-amber);
+  border: 1px solid var(--ibza-amber-soft);
+  background: var(--ibza-amber-soft);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+/* scanline texture overlay */
+.ibza-scanlines::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--ibza-scan-line) 0px,
+    var(--ibza-scan-line) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.5;
+  z-index: 2;
+}
+
+/* grid backdrop */
+.ibza-grid-bg {
+  background-image:
+    linear-gradient(to right, var(--ibza-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ibza-grid-line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(circle at 50% 40%, black 10%, transparent 78%);
+  mask-image: radial-gradient(circle at 50% 40%, black 10%, transparent 78%);
+}
+
+/* visible premium theme toggle */
+.ibza-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 42px;
+  height: 40px;
+  padding: 0 0.85rem;
+  border: 1px solid var(--ibza-line-strong);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025));
+  color: var(--ibza-text);
+  font-family: var(--ibza-mono);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  backdrop-filter: blur(14px);
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+}
+.ibza-theme-toggle:hover {
+  transform: translateY(-1px);
+  border-color: rgba(246, 181, 60, 0.45);
+  background: linear-gradient(135deg, rgba(246, 181, 60, 0.16), rgba(255, 255, 255, 0.04));
+}
+html:not(.dark) .ibza-scope .ibza-theme-toggle {
+  background: rgba(255, 255, 255, 0.55);
+  border-color: rgba(17, 17, 17, 0.18);
+}
+
+/* OnePlus-style official boot / enter screen */
+.ibza-boot-screen {
+  background:
+    radial-gradient(circle at 50% 22%, rgba(246, 181, 60, 0.18), transparent 32%),
+    radial-gradient(circle at 72% 68%, rgba(26, 165, 137, 0.10), transparent 34%),
+    linear-gradient(180deg, #050608 0%, #080a10 100%);
+}
+.ibza-boot-screen::before {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background: conic-gradient(from 180deg, transparent, rgba(246, 181, 60, 0.14), transparent, rgba(26, 165, 137, 0.10), transparent);
+  animation: ibza-boot-ambient 7s linear infinite;
+  opacity: 0.7;
+}
+.ibza-boot-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 58px 58px;
+  opacity: 0.22;
+  -webkit-mask-image: radial-gradient(circle at 50% 36%, black 0%, transparent 76%);
+  mask-image: radial-gradient(circle at 50% 36%, black 0%, transparent 76%);
+}
+html:not(.dark) .ibza-scope .ibza-boot-screen {
+  background:
+    radial-gradient(circle at 50% 22%, rgba(246, 181, 60, 0.18), transparent 32%),
+    radial-gradient(circle at 72% 68%, rgba(26, 165, 137, 0.08), transparent 34%),
+    linear-gradient(180deg, #efe9dd 0%, #f6f1e8 100%);
+}
+html:not(.dark) .ibza-scope .ibza-boot-grid {
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 17, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.055) 1px, transparent 1px);
+}
+.ibza-boot-logo-wrap {
+  display: grid;
+  place-items: center;
+}
+.ibza-boot-logo-shell {
+  position: relative;
+  display: grid;
+  width: clamp(88px, 22vw, 120px);
+  aspect-ratio: 1;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(246, 181, 60, 0.32);
+  border-radius: 1.75rem;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  box-shadow:
+    0 18px 55px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(22px);
+}
+html:not(.dark) .ibza-scope .ibza-boot-logo-shell {
+  border-color: rgba(17, 17, 17, 0.18);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.48));
+  box-shadow:
+    0 32px 90px rgba(17, 17, 17, 0.12),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.72);
+}
+.ibza-boot-logo-ring {
+  position: absolute;
+  inset: -12px;
+  border: 1px solid rgba(246, 181, 60, 0.30);
+  border-radius: 3.15rem;
+  animation: ibza-boot-ring 2.8s ease-in-out infinite;
+}
+.ibza-boot-logo-ring::before,
+.ibza-boot-logo-ring::after {
+  content: '';
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  background: var(--ibza-amber);
+  box-shadow: 0 0 34px rgba(246, 181, 60, 0.55);
+}
+.ibza-boot-logo-ring::before {
+  top: 12px;
+  right: 18px;
+}
+.ibza-boot-logo-ring::after {
+  left: 18px;
+  bottom: 12px;
+  background: var(--ibza-teal);
+  box-shadow: 0 0 34px rgba(26, 165, 137, 0.42);
+}
+.ibza-boot-title {
+  margin-top: 0;
+  font-family: var(--ibza-mono);
+  font-size: clamp(2.8rem, 10vw, 5.5rem);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+  color: var(--ibza-text);
+}
+.ibza-boot-title span {
+  color: var(--ibza-amber);
+  text-shadow: 0 0 34px rgba(246, 181, 60, 0.32);
+}
+.ibza-boot-name {
+  margin-top: 0.85rem;
+  font-family: var(--ibza-mono);
+  font-size: clamp(1.05rem, 3.2vw, 1.65rem);
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.ibza-boot-tagline {
+  max-width: 42rem;
+  margin: 0.8rem auto 0;
+  color: var(--ibza-text-dim);
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+.ibza-boot-progress {
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--ibza-amber), var(--ibza-teal));
+  box-shadow: 0 0 24px rgba(246, 181, 60, 0.42);
+}
+.ibza-boot-enter {
+  margin: 1.25rem auto 0;
+  min-width: min(100%, 16rem);
+  border: 1px solid rgba(246, 181, 60, 0.38);
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--ibza-amber), #ffcf6d);
+  color: #111;
+  font-family: var(--ibza-mono);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  padding: 0.95rem 1.45rem;
+  text-transform: uppercase;
+  box-shadow: 0 18px 45px rgba(246, 181, 60, 0.22);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.ibza-boot-enter:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+.ibza-boot-enter:disabled {
+  cursor: not-allowed;
+  filter: grayscale(0.2);
+}
+.ibza-boot-footer {
+  margin-top: 1rem;
+  font-family: var(--ibza-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+@keyframes ibza-boot-ambient {
+  to { transform: rotate(360deg); }
+}
+@keyframes ibza-boot-ring {
+  0%, 100% { transform: scale(0.96) rotate(0deg); opacity: 0.45; }
+  50% { transform: scale(1.04) rotate(180deg); opacity: 1; }
+}
+
+/* professional visible navbar */
+.ibza-nav-shell {
+  border: 1px solid var(--ibza-line-strong);
+  background: linear-gradient(135deg, rgba(8, 10, 14, 0.88), rgba(12, 16, 22, 0.68));
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.32);
+  backdrop-filter: blur(22px);
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.ibza-nav-shell.is-scrolled {
+  border-color: rgba(246, 181, 60, 0.36);
+  background: rgba(8, 10, 14, 0.92);
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.42);
+}
+html:not(.dark) .ibza-scope .ibza-nav-shell {
+  border-color: rgba(17, 17, 17, 0.14);
+  background: rgba(251, 248, 241, 0.88);
+  box-shadow: 0 18px 55px rgba(17, 17, 17, 0.10);
+}
+html:not(.dark) .ibza-scope .ibza-nav-shell.is-scrolled {
+  border-color: rgba(185, 121, 26, 0.32);
+  background: rgba(251, 248, 241, 0.94);
+  box-shadow: 0 22px 70px rgba(17, 17, 17, 0.14);
+}
+.ibza-nav-logo-shell {
+  border: 1px solid rgba(246, 181, 60, 0.22);
+  border-radius: 999px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+html:not(.dark) .ibza-scope .ibza-nav-logo-shell {
+  border-color: rgba(17, 17, 17, 0.12);
+  background: rgba(255, 255, 255, 0.58);
+}
+.ibza-nav-link {
+  position: relative;
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0 0.9rem;
+  color: rgba(255, 255, 255, 0.92);
+  font-family: var(--ibza-mono);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+.ibza-nav-link:hover {
+  color: var(--ibza-amber);
+  background: var(--ibza-hover);
+  transform: translateY(-1px);
+}
+html:not(.dark) .ibza-scope .ibza-nav-link {
+  color: rgba(15, 12, 8, 0.88);
+}
+html:not(.dark) .ibza-scope .ibza-nav-link:hover {
+  color: var(--ibza-amber);
+}
+.ibza-nav-cta {
+  background: linear-gradient(135deg, var(--ibza-amber), #ffcf6d);
+  color: #111;
+  box-shadow: 0 14px 38px rgba(246, 181, 60, 0.22);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.ibza-nav-cta:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 18px 48px rgba(246, 181, 60, 0.32);
+}
+.ibza-menu-button {
+  border: 1px solid var(--ibza-line-strong);
+  border-radius: 999px;
+  background: var(--ibza-hover);
+  color: var(--ibza-text);
+}
+.ibza-mobile-menu {
+  border: 1px solid var(--ibza-line-strong);
+  background: rgba(8, 10, 14, 0.94);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(22px);
+}
+.ibza-mobile-link {
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 46px;
+}
+html:not(.dark) .ibza-scope .ibza-mobile-menu {
+  border-color: rgba(17, 17, 17, 0.12);
+  background: rgba(251, 248, 241, 0.96);
+  box-shadow: 0 24px 70px rgba(17, 17, 17, 0.12);
+}
+
+/* Premium Glass Lab visibility and phone-card polish */
+.ibza-lab-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 72px 72px;
+  opacity: 0.22;
+  -webkit-mask-image: radial-gradient(circle at 50% 20%, black 0%, transparent 74%);
+  mask-image: radial-gradient(circle at 50% 20%, black 0%, transparent 74%);
+}
+.ibza-lab-heading {
+  max-width: 11ch;
+}
+.ibza-lab-subtitle {
+  max-width: 42rem;
+}
+.ibza-lab-proof {
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.18);
+}
+.ibza-lab-card {
+  position: relative;
+  min-height: 100%;
+  border-color: rgba(255, 255, 255, 0.14);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.105), rgba(255, 255, 255, 0.035)),
+    rgba(10, 12, 16, 0.62);
+  box-shadow:
+    0 30px 90px rgba(0, 0, 0, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(22px);
+  isolation: isolate;
+  transition: transform 0.35s ease, border-color 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
+}
+.ibza-lab-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 18% 18%, rgba(246, 181, 60, 0.14), transparent 34%), radial-gradient(circle at 82% 20%, rgba(26, 165, 137, 0.10), transparent 32%);
+  opacity: 0.65;
+}
+.ibza-lab-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.10) 34%, transparent 58%);
+  transform: translateX(-100%);
+  transition: transform 0.75s ease;
+}
+.ibza-lab-card:hover {
+  border-color: rgba(246, 181, 60, 0.34);
+  box-shadow:
+    0 38px 110px rgba(0, 0, 0, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.ibza-lab-card:hover::after {
+  transform: translateX(100%);
+}
+.ibza-lab-card > * {
+  position: relative;
+  z-index: 1;
+}
+.ibza-lab-card-sheen {
+  z-index: 1;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  opacity: 0.45;
+}
+html:not(.dark) .ibza-scope .ibza-lab-card {
+  border-color: rgba(17, 17, 17, 0.16);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.52)),
+    rgba(251, 248, 241, 0.72);
+  box-shadow:
+    0 30px 90px rgba(17, 17, 17, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.82);
+}
+html:not(.dark) .ibza-scope .ibza-lab-card::before {
+  opacity: 0.8;
+}
+
+/* glass panel */
+.ibza-panel {
+  background: var(--ibza-panel-grad);
+  border: 1px solid var(--ibza-line);
+  backdrop-filter: blur(14px);
+}
+
+.ibza-panel-strong {
+  background: var(--ibza-panel-grad-strong);
+  border: 1px solid var(--ibza-line-strong);
+  backdrop-filter: blur(18px);
+}
+
+/* corner brackets for "targeting" frames */
+.ibza-frame {
+  position: relative;
+}
+.ibza-frame::before,
+.ibza-frame::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: var(--ibza-amber);
+  border-style: solid;
+  opacity: 0.7;
+}
+.ibza-frame::before {
+  top: -1px;
+  left: -1px;
+  border-width: 1px 0 0 1px;
+}
+.ibza-frame::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 1px 1px 0;
+}
+
+/* blinking rec dot */
+.ibza-rec {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--ibza-red);
+  box-shadow: 0 0 10px var(--ibza-red);
+  animation: ibza-blink 1.4s steps(2, start) infinite;
+}
+@keyframes ibza-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+/* live ping ring */
+.ibza-ping {
+  position: relative;
+  display: inline-flex;
+  width: 9px;
+  height: 9px;
+}
+.ibza-ping span:first-child {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--ibza-teal);
+  opacity: 0.7;
+  animation: ibza-pingExpand 1.6s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+.ibza-ping span:last-child {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--ibza-teal);
+}
+@keyframes ibza-pingExpand {
+  75%, 100% { transform: scale(2.4); opacity: 0; }
+}
+
+/* big cinematic display heading */
+.ibza-display {
+  font-family: var(--ibza-mono);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+  text-transform: uppercase;
+}
+
+/* amber text glow */
+.ibza-glow-amber {
+  color: var(--ibza-amber);
+  text-shadow: 0 0 24px rgba(246, 181, 60, 0.35);
+}
+
+/* flicker animation for boot text */
+@keyframes ibza-flicker {
+  0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+  20%, 22%, 24%, 55% { opacity: 0.35; }
+}
+.ibza-flicker {
+  animation: ibza-flicker 3.2s linear infinite;
+}
+
+/* marquee */
+@keyframes ibza-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ibza-marquee-track {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: ibza-marquee 28s linear infinite;
+}
+
+/* slow rotate */
+@keyframes ibza-spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.ibza-spin-slow {
+  animation: ibza-spin-slow 40s linear infinite;
+}
+
+/* Make hardcoded white text adapt to theme inside iBzA areas.
+   Higher specificity than Tailwind's .text-white so it wins. */
+.ibza-scope .text-white,
+.ibza-portal .text-white {
+  color: var(--ibza-text);
+}
+
+/* hide native cursor only inside the immersive scope on desktop */
+@media (min-width: 768px) {
+  .ibza-scope,
+  .ibza-scope a,
+  .ibza-scope button {
+    cursor: none;
+  }
+}
+
+/* reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  .ibza-marquee-track,
+  .ibza-spin-slow,
+  .ibza-flicker,
+  .ibza-rec,
+  .ibza-ping span:first-child,
+  .ibza-premium-orbit,
+  .ibza-premium-orbit-delay,
+  .ibza-boot-ring,
+  .ibza-boot-screen::before,
+  .premium-product-orb::before,
+  .premium-product-orb::after {
+    animation: none !important;
+  }
+}
+
+/* =========================================================
+   Premium 3D / Glass / Classical enhancements
+   ========================================================= */
+
+.premium-heading {
+  font-family: 'Playfair Display', Georgia, serif;
+  letter-spacing: -0.055em;
+}
+
+.premium-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.premium-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.28), transparent 55%);
+  transition: opacity 0.35s ease;
+}
+
+.premium-cta:hover::before {
+  opacity: 1;
+}
+
+.ibza-3d-orbit canvas {
+  display: block;
+}
+
+.ibza-3d-orbit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 45%, transparent 0 42%, rgba(0, 0, 0, 0.36) 100%);
+  mix-blend-mode: multiply;
+}
+
+html:not(.dark) .ibza-3d-orbit::after {
+  background: radial-gradient(circle at 50% 45%, transparent 0 42%, rgba(239, 233, 221, 0.18) 100%);
+  mix-blend-mode: normal;
+}
+
+.ibza-premium-bg {
+  z-index: 0;
+}
+
+.ibza-premium-orbit {
+  animation: ibza-premium-orbit 34s linear infinite;
+  transform-origin: center;
+}
+
+.ibza-premium-orbit-delay {
+  animation: ibza-premium-orbit-delay 48s linear infinite reverse;
+  transform-origin: center;
+}
+
+@keyframes ibza-premium-orbit {
+  0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+  50% { transform: translate(-50%, -50%) rotate(180deg) scale(1.02); }
+  100% { transform: translate(-50%, -50%) rotate(360deg) scale(1); }
+}
+
+@keyframes ibza-premium-orbit-delay {
+  0% { transform: translate(-50%, -50%) rotate(360deg) scale(1.04); }
+  100% { transform: translate(-50%, -50%) rotate(0deg) scale(1.04); }
+}
+
+.ibza-premium-noise {
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,0.4) 0 1px, transparent 1px),
+    radial-gradient(circle at 70% 80%, rgba(255,255,255,0.25) 0 1px, transparent 1px);
+  background-size: 90px 90px, 130px 130px;
+}
+
+.premium-product-orb {
+  position: relative;
+  display: grid;
+  min-height: clamp(220px, 28vw, 330px);
+  place-items: center;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(circle at 50% 45%, color-mix(in srgb, var(--product-accent) 42%, transparent), transparent 42%),
+    linear-gradient(145deg, rgba(255,255,255,0.12), rgba(255,255,255,0.035));
+  border: 1px solid var(--ibza-line);
+}
+
+.premium-product-orb::before,
+.premium-product-orb::after {
+  content: '';
+  position: absolute;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--product-accent) 50%, rgba(255,255,255,0.18));
+}
+
+.premium-product-orb::before {
+  width: 168px;
+  height: 168px;
+  box-shadow:
+    inset 0 0 36px color-mix(in srgb, var(--product-accent) 24%, transparent),
+    0 0 42px color-mix(in srgb, var(--product-accent) 22%, transparent);
+  animation: ibza-premium-pulse 4s ease-in-out infinite;
+}
+
+.premium-product-orb::after {
+  width: 230px;
+  height: 230px;
+  transform: rotate(18deg) scaleX(0.62);
+  animation: ibza-premium-spin 18s linear infinite;
+}
+
+.premium-product-orb span {
+  position: relative;
+  z-index: 1;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+@keyframes ibza-premium-pulse {
+  0%, 100% { transform: scale(0.92); opacity: 0.75; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+
+@keyframes ibza-premium-spin {
+  to { transform: rotate(378deg) scaleX(0.62); }
+}
+
+.premium-contact-orb {
+  position: relative;
+}
+
+.premium-contact-orb::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(246,181,60,0.34), transparent 34%, rgba(26,165,137,0.22) 68%, transparent);
+  opacity: 0.7;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  padding: 1px;
+}
+
+@media (max-width: 768px) {
+  .premium-heading {
+    letter-spacing: -0.04em;
+  }
+
+  .premium-product-orb {
+    min-height: 180px;
+  }
+
+  .ibza-lab-card {
+    border-radius: 1.5rem;
+  }
+
+  .ibza-boot-title {
+    font-size: clamp(3rem, 17vw, 5.4rem);
+  }
+
+  .premium-product-orb span {
+    writing-mode: horizontal-tb;
+    transform: none;
+  }
+}
+
+/* =========================================================
+   DOSSIER PAGE — improved text readability
+   Larger body text, cleaner tag sizing, better contrast
+   ========================================================= */
+
+/* Base body text inside dossier — override faint colors */
+.ibza-dossier p,
+.ibza-dossier span.text-content,
+.ibza-dossier li {
+  font-size: 1rem;
+  line-height: 1.85;
+  color: var(--ibza-text);
+}
+
+/* Dossier ibza-tag — slightly bigger + brighter */
+.ibza-dossier .ibza-tag {
+  font-size: 11.5px;
+  letter-spacing: 0.26em;
+  color: var(--ibza-text-faint);
+}
+
+/* Dossier body paragraphs — readable size */
+.ibza-dossier .ibza-mono.text-sm,
+.ibza-dossier .text-sm {
+  font-size: 0.975rem;
+  line-height: 1.9;
+}
+
+.ibza-dossier .text-xs {
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+
+/* Section heading larger on dossier */
+.ibza-dossier .ibza-display.text-4xl { font-size: 2.75rem; }
+.ibza-dossier .ibza-display.text-5xl { font-size: 3.5rem; }
+.ibza-dossier .ibza-display.text-3xl { font-size: 2.25rem; }
+
+@media (min-width: 640px) {
+  .ibza-dossier .ibza-display.text-4xl { font-size: 3.5rem; }
+  .ibza-dossier .ibza-display.text-5xl { font-size: 4.5rem; }
+}
+
+/* Identity card headings */
+.ibza-dossier .ibza-display.text-4xl.sm\:text-5xl {
+  font-size: clamp(2.4rem, 7vw, 4rem);
+}
+
+/* Book card notes */
+.ibza-dossier .ibza-panel .text-xs {
+  font-size: 0.88rem;
+  color: var(--ibza-text);
+}
+
+/* Certification table text */
+.ibza-dossier .ibza-mono.text-sm {
+  font-size: 0.95rem;
+}
+
+/* Experience / education note text always readable */
+.ibza-dossier .leading-8 {
+  font-size: 0.975rem;
+  line-height: 1.9;
+}
+
+/* Placeholder / cert note text */
+.ibza-dossier .ibza-mono.text-\[11px\] {
+  font-size: 0.82rem;
+}
+
+/* Personal zones readable */
+.ibza-dossier .text-sm.leading-7 {
+  font-size: 0.975rem;
+  line-height: 1.85;
+  color: var(--ibza-text);
+}
+
+/* Accessibility Focus States */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--ibza-amber, #f59e0b);
+  outline-offset: 3px;
+}
+
