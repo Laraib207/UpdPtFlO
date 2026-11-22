@@ -2,9 +2,9 @@
 import Image from 'next/image'
 
 const projects = [
-  { src:'/images/project-1.jpg', title:'Retail platform' },
-  { src:'/images/project-2.jpg', title:'SaaS dashboard' },
-  { src:'/images/project-3.jpg', title:'Marketplace UX' },
+  { src:'/images/veer-bharat-logo.png', title:'Veer Bharat — Live Platform', fit: 'contain' },
+  { src:'/images/mysticmomentslogo.png', title:'Mystic Moments — Event Management', fit: 'contain' },
+  { src:'/images/seedsouleapp.jpg', title:'SeedSoul — Commerce App', fit: 'cover' },
 ]
 
 export default function ProjectsGallery(){
@@ -17,7 +17,7 @@ export default function ProjectsGallery(){
         <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
           {projects.map((p,i)=>(
             <div key={i} className="relative overflow-hidden rounded">
-              <Image src={p.src} alt={p.title} width={1200} height={800} className="object-cover w-full h-72 md:h-96" />
+              <Image src={p.src} alt={p.title} width={1200} height={800} className={`w-full h-72 md:h-96 ${p.fit === 'contain' ? 'object-contain p-6 bg-white/5' : 'object-cover'}`} />
               <div className="absolute left-6 bottom-6 bg-black/60 text-white px-3 py-2 rounded">{p.title}</div>
             </div>
           ))}

@@ -1,4 +1,30 @@
+import type { Metadata } from 'next'
 import FooterSite from '../../components/FooterSite'
+
+export const metadata: Metadata = {
+  title: 'About Laraib Siddiqui — Full-Stack Developer & Creative Thinker | TheLaraib',
+  description:
+    'Meet Laraib Siddiqui (TheLaraib) — a full-stack developer, creative technologist and brand strategist based in Noida, India. MCA graduate specializing in Next.js, React, FinTech systems and premium digital experiences.',
+  keywords: [
+    'Laraib Siddiqui',
+    'TheLaraib',
+    'full stack developer India',
+    'Next.js developer Noida',
+    'MCA graduate developer',
+    'creative thinker India',
+    'brand strategist',
+    'web developer Bihar',
+    'React developer portfolio',
+    'digital brand builder',
+  ],
+  alternates: { canonical: '/about' },
+  openGraph: {
+    title: 'About Laraib Siddiqui — Full-Stack Developer | TheLaraib',
+    description:
+      'Full-stack developer, creative technologist and brand strategist. MCA graduate building premium digital experiences from Noida, India.',
+    url: 'https://thelaraib.com/about',
+  },
+}
 
 export default function AboutPage() {
   return (
@@ -18,7 +44,7 @@ export default function AboutPage() {
               </h1>
 
               <p className="mt-8 text-base md:text-lg leading-8 max-w-3xl theme-text-secondary">
-                I’m Laraib, a full-stack developer based in Patna, Bihar. My work
+                I'm Laraib, a full-stack developer based in Noida, Uttar Pradesh. My work
                 combines frontend engineering, visual structure, and interaction
                 design to build portfolio websites, landing pages, and product
                 interfaces that feel polished and intentional.

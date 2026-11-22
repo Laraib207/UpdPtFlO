@@ -168,8 +168,8 @@ export const projects = [
     stack: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
     role: 'Design direction, frontend development, interaction design',
     duration: '2–3 weeks',
-    liveUrl: '#',
-    githubUrl: '#',
+    liveUrl: 'https://thelaraib.com',
+    githubUrl: 'https://github.com/Laraib207',
     accent: 'var(--panel-strong)',
   },
   {
@@ -197,8 +197,8 @@ export const projects = [
     stack: ['Next.js', 'React', 'Tailwind CSS'],
     role: 'UI direction, frontend development',
     duration: '1–2 weeks',
-    liveUrl: '#',
-    githubUrl: '#',
+    liveUrl: 'https://thelaraib.com',
+    githubUrl: 'https://github.com/Laraib207',
     accent: 'var(--panel)',
   },
   {
@@ -226,8 +226,8 @@ export const projects = [
     stack: ['Next.js', 'TypeScript', 'Tailwind CSS'],
     role: 'Interface design, frontend system thinking',
     duration: '1 week',
-    liveUrl: '#',
-    githubUrl: '#',
+    liveUrl: 'https://thelaraib.com/trading',
+    githubUrl: 'https://github.com/Laraib207',
     accent: 'var(--button-muted-bg)',
   },
 ]

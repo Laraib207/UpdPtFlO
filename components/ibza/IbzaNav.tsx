@@ -42,7 +42,7 @@ export default function IbzaNav() {
           >
             <span className="relative flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-black/90 border border-[var(--ibza-amber)]/40 p-1 shadow-[0_0_20px_rgba(246,181,60,0.25)] transition-all duration-300 group-hover:scale-105 group-hover:border-[var(--ibza-amber)]">
               <Image
-                src="/apple-icon.png"
+                src="/brand/ibza-logo.svg"
                 alt="Official @iBzA Logo"
                 width={44}
                 height={44}

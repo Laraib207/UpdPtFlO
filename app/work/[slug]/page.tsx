@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import FooterSite from '../../../components/FooterSite'
@@ -13,6 +14,23 @@ export function generateStaticParams() {
   return projects.map((project) => ({
     slug: project.slug,
   }))
+}
+
+export function generateMetadata({ params }: PageProps): Metadata {
+  const project = projects.find((item) => item.slug === params.slug)
+  if (!project) return {}
+
+  return {
+    title: `${project.title} — Case Study | Laraib Siddiqui Portfolio`,
+    description: project.intro,
+    keywords: [project.title, ...project.stack, 'Laraib Siddiqui', 'TheLaraib', 'case study', 'web development'],
+    alternates: { canonical: `/work/${project.slug}` },
+    openGraph: {
+      title: `${project.title} — Case Study | TheLaraib`,
+      description: project.intro,
+      url: `https://thelaraib.com/work/${project.slug}`,
+    },
+  }
 }
 
 export default function WorkDetailPage({ params }: PageProps) {
