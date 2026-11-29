@@ -1,5 +1,31 @@
+import type { Metadata } from 'next'
 import ProjectsGrid from '../../components/ProjectsGrid'
 import FooterSite from '../../components/FooterSite'
+
+export const metadata: Metadata = {
+  title: 'Work & Projects — Laraib Siddiqui Portfolio | TheLaraib',
+  description:
+    'Explore selected projects by Laraib Siddiqui (TheLaraib) — full-stack web applications, FinTech dashboards, e-commerce platforms, brand websites and 3D interactive experiences built with Next.js, React and modern web technologies.',
+  keywords: [
+    'Laraib Siddiqui projects',
+    'TheLaraib work',
+    'full stack developer portfolio',
+    'Next.js web applications',
+    'FinTech dashboard developer',
+    'e-commerce website developer India',
+    'brand website designer',
+    'React developer projects',
+    'web app developer Noida',
+    'portfolio projects India',
+  ],
+  alternates: { canonical: '/work' },
+  openGraph: {
+    title: 'Work & Projects — Laraib Siddiqui Portfolio | TheLaraib',
+    description:
+      'Selected full-stack web applications, FinTech dashboards, e-commerce platforms and brand websites built with modern web technologies.',
+    url: 'https://thelaraib.com/work',
+  },
+}
 
 export default function WorkPage() {
   return (

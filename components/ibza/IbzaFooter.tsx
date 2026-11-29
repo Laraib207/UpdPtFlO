@@ -25,7 +25,8 @@ export default function IbzaFooter() {
                   alt={`${brand.fullName} — the mastermind behind iBzA`}
                   fill
                   sizes="(max-width: 768px) 100vw, 320px"
-                  className="object-cover object-top transition duration-700 hover:scale-105"
+                  className="object-cover transition duration-700 hover:scale-105"
+                  style={{ objectPosition: 'center top' }}
                 />
                 {/* cinematic gradient + tint */}
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[var(--ibza-void)] via-transparent to-transparent" />
@@ -40,7 +41,7 @@ export default function IbzaFooter() {
             </div>
 
             <a
-              href="/UpdateCV.pdf"
+              href="/resume.pdf"
               download
               className="ibza-mono mt-5 flex w-full items-center justify-center rounded-full border border-[var(--ibza-line-strong)] bg-[var(--ibza-amber)] px-6 py-3 text-[11px] font-bold uppercase tracking-[0.2em] text-black transition hover:scale-105"
             >

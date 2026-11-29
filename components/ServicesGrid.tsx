@@ -291,9 +291,9 @@ export default function ServicesGrid() {
         >
           {[
             { number: '12+', label: 'Services Offered' },
-            { number: '100+', label: 'Projects Delivered' },
-            { number: '50+', label: 'Happy Clients' },
-            { number: '5+', label: 'Years Experience' }
+            { number: '15+', label: 'Projects Shipped' },
+            { number: '3+', label: 'Years Building' },
+            { number: '1', label: 'Brand Ecosystem' }
           ].map((stat, i) => (
             <motion.div
               key={i}

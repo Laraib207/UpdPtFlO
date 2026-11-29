@@ -37,21 +37,21 @@ export default function Contact() {
     {
       icon: <FiMail className="w-6 h-6" />,
       title: 'Email',
-      value: 'your.email@example.com',
-      href: 'mailto:your.email@example.com',
+      value: 'laraibsiddiqui10ki@gmail.com',
+      href: 'mailto:laraibsiddiqui10ki@gmail.com',
       color: 'from-purple-500 to-pink-600'
     },
     {
       icon: <FiPhone className="w-6 h-6" />,
       title: 'Phone',
-      value: '+91 XXXXX XXXXX',
-      href: 'tel:+91XXXXXXXXXX',
+      value: '+91 62057 71930',
+      href: 'https://wa.me/916205771930',
       color: 'from-blue-500 to-cyan-600'
     },
     {
       icon: <FiMapPin className="w-6 h-6" />,
       title: 'Location',
-      value: 'Faridabad, Haryana',
+      value: 'Noida, Uttar Pradesh, India',
       href: '#',
       color: 'from-green-500 to-emerald-600'
     }

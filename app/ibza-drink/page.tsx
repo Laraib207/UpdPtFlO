@@ -4,6 +4,8 @@ export const metadata = {
   title: 'iBzA Drink — Premium Hydration Bottle | iBzA by TheLaraib',
   description:
     'iBzA Drink — a premium water bottle and hydration brand with bold, clean design. Part of the iBzA ecosystem by TheLaraib.',
+  keywords: ['iBzA Drink', 'premium water bottle', 'hydration brand', 'stainless steel bottle', 'TheLaraib drink', 'lifestyle brand India'],
+  alternates: { canonical: '/ibza-drink' },
 }
 
 const FEATURES = [

@@ -49,7 +49,7 @@ export default function ContactPage() {
     setTimeout(() => setCopiedPhone(false), 2000)
   }
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
 
     // Security Honeypot check for bots
@@ -68,6 +68,24 @@ export default function ContactPage() {
 
     const newTicket = `IBZA-SEC-${Math.floor(100000 + Math.random() * 900000)}`
     setTicketId(newTicket)
+
+    // Send email via API
+    try {
+      await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: cleanName,
+          contact: cleanPhone || cleanEmail,
+          email: cleanEmail,
+          serviceType: formData.service,
+          budget: formData.budget,
+          message: cleanMessage,
+        }),
+      })
+    } catch (err) {
+      console.warn('API submission failed, continuing to WhatsApp:', err)
+    }
 
     // Construct encrypted/encoded WhatsApp URL with prefilled form details
     const textMessage = `*NEW VERIFIED INQUIRY [${newTicket}]*\n\n*Name:* ${cleanName}\n*Email:* ${cleanEmail}\n*Phone/WA:* ${cleanPhone}\n*Service:* ${formData.service}\n*Budget:* ${formData.budget}\n*Scope:* ${cleanMessage}`

@@ -1,0 +1,15 @@
+{
+  "name": "@iBzA Universe by TheLaraib",
+  "short_name": "iBzA",
+  "description": "Official portfolio of Laraib Siddiqui (TheLaraib) — full-stack coder, creative thinker and founder of the @iBzA Universe.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0c14",
+  "theme_color": "#f6b53c",
+  "icons": [
+    { "src": "/favicon.ico", "sizes": "any", "type": "image/x-icon" },
+    { "src": "/icon.png", "sizes": "64x64", "type": "image/png" },
+    { "src": "/apple-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/brand/ibza-icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

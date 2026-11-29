@@ -99,6 +99,7 @@ export const metadata = {
     ],
     apple: '/apple-icon.png',
     shortcut: '/favicon.ico',
+    manifest: '/manifest.json',
   },
   openGraph: {
     title: '@iBzA Universe by TheLaraib | Laraib Siddiqui Portfolio',
@@ -108,7 +109,7 @@ export const metadata = {
     siteName: '@iBzA Universe by TheLaraib',
     type: 'website',
     locale: 'en_US',
-    images: [{ url: '/og-image.png', width: 1200, height: 1200, alt: '@iBzA Universe official round i logo by TheLaraib' }],
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: '@iBzA Universe official round i logo by TheLaraib' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -133,7 +134,13 @@ const personJsonLd = {
   brand: { '@id': 'https://thelaraib.com/#ibza' },
   address: { '@type': 'PostalAddress', addressLocality: 'Noida', addressCountry: 'India' },
   email: 'mailto:laraibsiddiqui10ki@gmail.com',
-  sameAs: ['https://github.com/Laraib207'],
+  sameAs: [
+    'https://github.com/Laraib207',
+    'https://www.linkedin.com/in/laraib-siddiqui',
+    'https://instagram.com/thelaraib',
+    'https://x.com/thelaraib',
+    'https://t.me/thelaraib',
+  ],
   knowsAbout: [
     'Full-Stack Development',
     'Next.js',
@@ -167,7 +174,13 @@ const organizationJsonLd = {
   founder: { '@id': 'https://thelaraib.com/#laraib-siddiqui' },
   description:
     '@iBzA Universe by TheLaraib is a portfolio and digital brand ecosystem for premium websites, web apps, brand identity, growth systems and future products.',
-  sameAs: ['https://github.com/Laraib207'],
+  sameAs: [
+    'https://github.com/Laraib207',
+    'https://www.linkedin.com/in/laraib-siddiqui',
+    'https://instagram.com/thelaraib',
+    'https://x.com/thelaraib',
+    'https://t.me/thelaraib',
+  ],
 }
 
 const websiteJsonLd = {

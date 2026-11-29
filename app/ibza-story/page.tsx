@@ -5,6 +5,8 @@ export const metadata = {
   title: 'The iBzA Story — TheLaraib | From Aurangabad to Noida',
   description:
     'The story behind iBzA and TheLaraib (Laraib Siddiqui) — a self-driven journey from Aurangabad, Bihar to building a digital brand ecosystem in Noida, India.',
+  keywords: ['iBzA story', 'TheLaraib origin', 'Laraib Siddiqui journey', 'developer story India', 'self-taught developer', 'from Bihar to Noida'],
+  alternates: { canonical: '/ibza-story' },
 }
 
 const CHAPTERS = [
