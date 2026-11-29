@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { ReactNode } from 'react'
 
 export const metadata: Metadata = {
-  title: 'iBzA Studio — Royal Creative & Production Suite | TheLaraib',
+  title: '@ iBzA Studio — Royal Creative & Production Suite | TheLaraib',
   description:
     'Enter the @iBzA Studio — a 4K interactive creative command deck featuring camera controls, analog lo-fi audio, live color grading LUTs and Flying Buds arcade gaming. Built by Laraib Siddiqui.',
   keywords: [
