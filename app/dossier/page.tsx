@@ -615,6 +615,44 @@ export default function DossierPage() {
           </div>
         </div>
 
+        {/* Featured Operator Photo Strip — lb2, lb3, lb4, lb5 */}
+        <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {[
+            { src: '/images/lb2.jpeg', label: 'Field Missions', id: 'LB-02' },
+            { src: '/images/lb3.jpeg', label: 'The Journey', id: 'LB-03' },
+            { src: '/images/lb4.jpeg', label: 'Brotherhood', id: 'LB-04' },
+            { src: '/images/lb5.jpeg', label: 'Deep Focus', id: 'LB-05' },
+          ].map((feat, i) => (
+            <motion.div
+              key={feat.id}
+              custom={i}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeUp}
+              onClick={() => setActivePhoto(GALLERY.find((g) => g.id === feat.id) || null)}
+              className="group relative h-32 cursor-pointer overflow-hidden rounded-2xl border border-[var(--ibza-line-strong)] sm:h-40 transition hover:border-[var(--ibza-amber)]"
+            >
+              <Image
+                src={feat.src}
+                alt={feat.label}
+                fill
+                sizes="(max-width: 640px) 50vw, 25vw"
+                className="object-cover transition-all duration-500 group-hover:scale-110"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+              <div className="absolute bottom-2 left-2">
+                <span className="ibza-mono rounded bg-black/70 px-1.5 py-0.5 text-[8px] font-bold text-[var(--ibza-amber)] backdrop-blur-sm">
+                  {feat.id}
+                </span>
+              </div>
+              <div className="absolute bottom-2 right-2">
+                <span className="ibza-mono text-[10px] font-bold text-white drop-shadow-lg">{feat.label}</span>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
           {filteredGallery.map((img, i) => (
             <motion.div

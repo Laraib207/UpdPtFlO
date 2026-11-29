@@ -303,11 +303,11 @@ export default function ServicesPage() {
 
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-5 items-center">
           {[
-            { name: 'Veer Bharat', src: '/images/client-1.png', meta: 'Cultural Heritage' },
-            { name: 'SeedSoul Foods', src: '/images/client-2.png', meta: 'Agri & FoodTech' },
-            { name: 'Prime World', src: '/images/client-3.png', meta: 'Real Estate' },
-            { name: 'Magadh University', src: '/images/client-4.png', meta: 'Academic Systems' },
-            { name: 'Quantum Analytics', src: '/images/client-5.png', meta: 'FinTech' },
+            { name: 'Veer Bharat', src: '/images/veer-bharat-logo.png', meta: 'Cultural Heritage' },
+            { name: 'SeedSoul', src: '/images/seedsouleapp.jpg', meta: 'Agri & FoodTech' },
+            { name: 'Prime World', src: '/images/primewordinter.png', meta: 'Real Estate' },
+            { name: 'MS Cycle', src: '/images/mscycleshop.png', meta: 'Urban Mobility' },
+            { name: 'Mystic Moments', src: '/images/mysticmomentslogo.png', meta: 'Event Design' },
           ].map((client, idx) => (
             <div
               key={idx}

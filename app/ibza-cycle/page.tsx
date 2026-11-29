@@ -6,6 +6,8 @@ export const metadata = {
   title: 'iBzA Cycle — Next-Gen Cycle Brand | iBzA by TheLaraib',
   description:
     'iBzA Cycle — a bold next-gen cycle brand built around design, awareness and everyday performance. Part of the iBzA ecosystem by TheLaraib.',
+  keywords: ['iBzA Cycle', 'cycle brand India', 'urban mobility', 'bicycle brand', 'TheLaraib cycle', 'next gen cycle', 'premium bicycle'],
+  alternates: { canonical: '/ibza-cycle' },
 }
 
 const SPECS = [

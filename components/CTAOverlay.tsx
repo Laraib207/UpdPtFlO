@@ -6,7 +6,7 @@ export default function CTAOverlay(){
   return (
     <section className="relative">
       <div className="absolute inset-0 -z-10">
-        <Image src="/images/cta-bg.jpg" alt="cta bg" fill style={{objectFit:'cover'}} />
+        <Image src="/images/codescreen.jpg" alt="Code on screen — development workspace" fill style={{objectFit:'cover'}} />
         <div className="absolute inset-0 bg-black/45" />
       </div>
       <div className="relative z-10 py-24">
